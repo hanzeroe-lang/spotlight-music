@@ -34,7 +34,7 @@ object ShareCard {
         val file = withContext(Dispatchers.IO) {
             runCatching {
                 val cover = loadCover(context, coverUri)
-                val card = render(title, artist, cover)
+                val card = render(context, title, artist, cover)
                 val dir = File(context.cacheDir, "shared").apply { mkdirs() }
                 dir.listFiles()?.forEach { it.delete() }
                 File(dir, "myspoti_card.png").also { f ->
@@ -62,7 +62,7 @@ object ShareCard {
         return if (bmp.config == Bitmap.Config.HARDWARE) bmp.copy(Bitmap.Config.ARGB_8888, false) else bmp
     }
 
-    private fun render(title: String, artist: String, cover: Bitmap?): Bitmap {
+    private fun render(context: Context, title: String, artist: String, cover: Bitmap?): Bitmap {
         val out = Bitmap.createBitmap(W, H, Bitmap.Config.ARGB_8888)
         val c = Canvas(out)
         val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
@@ -98,7 +98,7 @@ object ShareCard {
         // Title (up to two lines) and artist.
         val textW = (W - 160)
         val titlePaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.WHITE; textSize = 62f; typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+            color = Color.WHITE; textSize = 62f; typeface = androidx.core.content.res.ResourcesCompat.getFont(context, app.myspoti.engine.R.font.spotifymix_bold)
         }
         val titleLayout = StaticLayout.Builder.obtain(title, 0, title.length, titlePaint, textW)
             .setAlignment(Layout.Alignment.ALIGN_CENTER).setMaxLines(2).setEllipsize(TextUtils.TruncateAt.END).build()
@@ -111,7 +111,7 @@ object ShareCard {
         // Wordmark.
         val mark = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.argb(170, 255, 255, 255); textSize = 40f; textAlign = Paint.Align.CENTER
-            typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD); letterSpacing = 0.12f
+            typeface = androidx.core.content.res.ResourcesCompat.getFont(context, app.myspoti.engine.R.font.spotifymix_bold); letterSpacing = 0.12f
         }
         c.drawText("Spotlight Music", W / 2f, H - 150f, mark)
         return out

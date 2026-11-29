@@ -23,21 +23,16 @@ fun ProvideLook(content: @Composable () -> Unit) {
 }
 
 /**
- * The Immersive look uses SpotifyMix too: one font across the whole app. Static cuts
- * are bundled for every weight the interface uses.
+ * The Immersive look uses the same SpotifyMix family as the rest of the app,
+ * including every weight and italic cut.
  */
-private val spotifyMix = FontFamily(
-    Font(R.font.spotify_mix_regular, FontWeight(400)),
-    Font(R.font.spotify_mix_medium, FontWeight(500)),
-    Font(R.font.spotify_mix_bold, FontWeight(700)),
-    Font(R.font.spotify_mix_black, FontWeight(800)),
-)
+private val spotifyMix = com.music.spotui.ui.theme.SpotifyMixFonts
 
-/** Body text, captions, buttons (the phone's system font when chosen in the settings: AppFontPref). */
-val ImmersiveSans: FontFamily get() = if (com.music.spotui.data.preferences.AppFontPref.system) FontFamily.Default else spotifyMix
+/** Body text, captions, buttons, everywhere in the app. */
+val ImmersiveSans: FontFamily get() = spotifyMix
 
-/** Titles, the player's title and the lyrics; the system font as [ImmersiveSans]. */
-val ImmersiveDisplay: FontFamily get() = if (com.music.spotui.data.preferences.AppFontPref.system) FontFamily.Default else spotifyMix
+/** Titles, the player's title and the lyrics. */
+val ImmersiveDisplay: FontFamily get() = spotifyMix
 
 /**
  * The phone's "Remove animations" setting, read once at the root (see App) for both looks.
