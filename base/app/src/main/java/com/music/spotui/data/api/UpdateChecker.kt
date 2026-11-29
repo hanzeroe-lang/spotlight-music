@@ -99,7 +99,7 @@ object UpdateChecker {
         // Both channels read the list: the repository also carries Myspoti's releases (2.x, whose
         // "latest" is one of them), never this app's.
         val bust = if (force) "&_=${System.currentTimeMillis()}" else ""
-        val url = "$repo/api/v1/repos/carunodev/Revera/releases?limit=20$bust"
+        val url = "$repo/api/v1/repos/hanzeroe-lang/spotlight-music/releases?limit=20$bust"
         val request = Request.Builder().url(url).header("Accept", "application/json")
             .apply { if (force) { header("Cache-Control", "no-cache, no-store, max-age=0"); header("Pragma", "no-cache") } }.build()
         http.newCall(request).execute().use { r ->

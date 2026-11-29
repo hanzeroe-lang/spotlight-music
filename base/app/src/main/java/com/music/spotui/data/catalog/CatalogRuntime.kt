@@ -43,7 +43,7 @@ import java.util.Locale
  */
 object CatalogRuntime {
     /** A generic name with a contact, as MusicBrainz asks; nothing about the user. */
-    const val USER_AGENT = "Revera/1.0 (https://github.com/caruno-git/Revera)"
+    const val USER_AGENT = "Spotlight/1.0 (https://github.com/hanzeroe-lang/spotlight-music)"
 
     /** The url of a song of another provider in the UI's lists ([com.music.spotui.data.entity.SongsModel.url]). */
     const val PLAY_PREFIX = "catalog:"

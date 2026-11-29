@@ -23,31 +23,21 @@ fun ProvideLook(content: @Composable () -> Unit) {
 }
 
 /**
- * The Immersive look's typeface: Inter (SIL Open Font License 1.1, licenses/Inter-OFL.txt), the
- * free face closest to the system one of the player it follows, cut down to Latin. One variable
- * file with a weight axis and an optical-size axis: text sizes use its "Text" cut (opsz 14),
- * titles from 20sp up its "Display" cut (opsz 32), tighter and finer, as that face does.
+ * The Immersive look uses SpotifyMix too: one font across the whole app. Static cuts
+ * are bundled for every weight the interface uses.
  */
-@OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
-private fun inter(weight: Int, opticalSize: Float) = Font(
-    R.font.inter,
-    weight = FontWeight(weight),
-    variationSettings = androidx.compose.ui.text.font.FontVariation.Settings(
-        androidx.compose.ui.text.font.FontVariation.weight(weight),
-        androidx.compose.ui.text.font.FontVariation.Setting("opsz", opticalSize),
-    ),
+private val spotifyMix = FontFamily(
+    Font(R.font.spotify_mix_regular, FontWeight(400)),
+    Font(R.font.spotify_mix_medium, FontWeight(500)),
+    Font(R.font.spotify_mix_bold, FontWeight(700)),
+    Font(R.font.spotify_mix_black, FontWeight(800)),
 )
 
-private val weights = listOf(400, 500, 600, 700, 800)
-
-private val interText = FontFamily(weights.map { inter(it, 14f) })
-private val interDisplay = FontFamily(weights.map { inter(it, 32f) })
-
 /** Body text, captions, buttons (the phone's system font when chosen in the settings: AppFontPref). */
-val ImmersiveSans: FontFamily get() = if (com.music.spotui.data.preferences.AppFontPref.system) FontFamily.Default else interText
+val ImmersiveSans: FontFamily get() = if (com.music.spotui.data.preferences.AppFontPref.system) FontFamily.Default else spotifyMix
 
-/** Titles, the player's title and the lyrics (20sp and up); the system font as [ImmersiveSans]. */
-val ImmersiveDisplay: FontFamily get() = if (com.music.spotui.data.preferences.AppFontPref.system) FontFamily.Default else interDisplay
+/** Titles, the player's title and the lyrics; the system font as [ImmersiveSans]. */
+val ImmersiveDisplay: FontFamily get() = if (com.music.spotui.data.preferences.AppFontPref.system) FontFamily.Default else spotifyMix
 
 /**
  * The phone's "Remove animations" setting, read once at the root (see App) for both looks.

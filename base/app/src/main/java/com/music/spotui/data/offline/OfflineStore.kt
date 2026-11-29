@@ -123,7 +123,7 @@ object OfflineStore {
 
     private val publicSongDir: File
         @Suppress("DEPRECATION")
-        get() = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "Revera")
+        get() = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "Spotlight")
 
     private val legacyOrpheonDownloadDir: File
         @Suppress("DEPRECATION")

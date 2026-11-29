@@ -18,7 +18,7 @@ import app.myspoti.engine.R
 @Composable
 fun CommunityAnnouncement() {
     val context = LocalContext.current
-    val prefs = remember { context.getSharedPreferences("revera_announcements", Context.MODE_PRIVATE) }
+    val prefs = remember { context.getSharedPreferences("spotlight_announcements", Context.MODE_PRIVATE) }
     var visible by remember { mutableStateOf(!prefs.getBoolean("discord_2026_seen", false)) }
     if (!visible) return
     val dismiss = {

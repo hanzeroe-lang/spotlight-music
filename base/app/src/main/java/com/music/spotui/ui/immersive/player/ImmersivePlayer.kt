@@ -1102,7 +1102,7 @@ private fun PlayerBackdrop(
 }
 
 private object BackdropBlurTransformation : com.bumptech.glide.load.resource.bitmap.BitmapTransformation() {
-    private val ID_BYTES = "revera.backdrop.blur.v1".toByteArray(Charsets.UTF_8)
+    private val ID_BYTES = "spotlight.backdrop.blur.v1".toByteArray(Charsets.UTF_8)
 
     override fun updateDiskCacheKey(messageDigest: java.security.MessageDigest) {
         messageDigest.update(ID_BYTES)

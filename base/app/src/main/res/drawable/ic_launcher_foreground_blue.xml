@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Spotlight Music: white note on Apple Music red, from the supplied SVG. -->
+<!-- Spotlight Music: smaller note, green on black. From the supplied SVG path. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <group android:scaleX="4" android:scaleY="4" android:translateX="5.4" android:translateY="5">
-        <path android:fillColor="#FFFFFF" android:pathData="M12.2 2.5 v11.1 c-.7-.35 -1.5-.55 -2.35-.55 -2.65 0 -4.8 1.95 -4.8 4.4 s2.15 4.4 4.8 4.4 4.8-1.95 4.8-4.4 V10.5 h4.6 V2.5 h-7.05 z" />
+    <group android:scaleX="2.6" android:scaleY="2.6" android:translateX="22.41" android:translateY="22.15">
+        <path android:fillColor="#1ED760" android:pathData="M12.2 2.5 v11.1 c-.7-.35 -1.5-.55 -2.35-.55 -2.65 0 -4.8 1.95 -4.8 4.4 s2.15 4.4 4.8 4.4 4.8-1.95 4.8-4.4 V10.5 h4.6 V2.5 h-7.05 z" />
     </group>
 </vector>

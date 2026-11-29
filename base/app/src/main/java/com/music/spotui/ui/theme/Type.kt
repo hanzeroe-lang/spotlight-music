@@ -9,25 +9,20 @@ import androidx.compose.ui.unit.sp
 import app.myspoti.engine.R
 
 /**
- * UI typeface: Manrope (SIL Open Font License 1.1, licenses/Manrope-OFL.txt), a free
- * geometric sans close to the official app's look. One variable font file, each weight
- * picked through its "wght" axis (200 to 800: the heaviest cut asks for 900 and gets 800).
- * It has Latin, Cyrillic and Greek glyphs. The Figtree it replaced had no Cyrillic, so Android
- * drew those letters with the system font and a Russian or Ukrainian interface jumped between
- * two typefaces (issue #62).
+ * UI typeface: SpotifyMix, the font supplied with Spotlight Music. Static cuts are
+ * bundled for the weights the interface uses, and the same family is used by both
+ * looks so one font is the app-wide default.
  */
-@OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
-private fun sans(weight: Int) = Font(
-    R.font.app_sans,
-    weight = FontWeight(weight),
-    variationSettings = androidx.compose.ui.text.font.FontVariation.Settings(
-        androidx.compose.ui.text.font.FontVariation.weight(weight),
-    ),
+private val ownSans = FontFamily(
+    Font(R.font.spotify_mix_regular, FontWeight(400)),
+    Font(R.font.spotify_mix_medium, FontWeight(500)),
+    Font(R.font.spotify_mix_medium, FontWeight(600)),
+    Font(R.font.spotify_mix_bold, FontWeight(700)),
+    Font(R.font.spotify_mix_black, FontWeight(800)),
+    Font(R.font.spotify_mix_black, FontWeight(900)),
 )
 
-private val ownSans = FontFamily(sans(400), sans(500), sans(600), sans(700), sans(800), sans(900))
-
-/** The app's font: Manrope, or the phone's system font when chosen in the settings (AppFontPref). */
+/** The app's font: SpotifyMix, or the phone's system font when chosen in the settings (AppFontPref). */
 val AppSans: FontFamily get() = if (com.music.spotui.data.preferences.AppFontPref.system) FontFamily.Default else ownSans
 
 // Kept as an alias so existing references (Theme.kt etc.) don't break.

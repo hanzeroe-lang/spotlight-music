@@ -67,7 +67,7 @@ object RadioBrowserApi {
         "https://at1.api.radio-browser.info",
     )
     private const val CURATED_PREFIX = "curated-"
-    private const val USER_AGENT = "Revera/1.0 (Live Radio module; +https://github.com/caruno-git/Revera)"
+    private const val USER_AGENT = "Spotlight/1.0 (Live Radio module; +https://github.com/hanzeroe-lang/spotlight-music)"
     private val UUID = Regex("[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}")
 
     private val json = Json { ignoreUnknownKeys = true }
