@@ -201,7 +201,7 @@ internal fun TvPlayerScreen(
             if (sleepEndsAt != null) {
                 Text(
                     tvSleepLabel(sleepEndsAt),
-                    style = TextStyle(fontSize = 14.sp, color = TvAccent, fontWeight = FontWeight.SemiBold, shadow = Shadow(Color.Black.copy(alpha = 0.8f), blurRadius = 8f)),
+                    style = TextStyle(fontSize = 14.sp, color = TvAccent, fontWeight = FontWeight.Medium, shadow = Shadow(Color.Black.copy(alpha = 0.8f), blurRadius = 8f)),
                 )
             }
             TvClock(Modifier)
@@ -223,7 +223,7 @@ internal fun TvPlayerScreen(
                     TvCover(url, Modifier.size(260.dp).shadow(32.dp, RoundedCornerShape(18.dp)), RoundedCornerShape(18.dp), seed = state.title)
                 }
                 Spacer(Modifier.height(18.dp))
-                TvMarquee(state.title, 26.sp, FontWeight.Bold, Color.White)
+                TvMarquee(state.title, 26.sp, FontWeight.Medium, Color.White)
                 // The artist opens its page (the first one of the credit on a TV, no chooser).
                 Box(Modifier.fillMaxWidth().tvPill(RoundedCornerShape(8.dp), focusedFill = Color(0x1FFFFFFF), focusedScale = 1f, onClick = onArtist)) { TvMarquee(state.artist, 18.sp, FontWeight.Medium, TvAccent) }
                 // Where the sound goes when it is not this TV (Spotify Connect).

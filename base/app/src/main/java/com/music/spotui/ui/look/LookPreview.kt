@@ -298,14 +298,14 @@ private fun ClassicHome() {
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         DemoTile(i, Modifier.size(56.dp))
-                        Text(DemoShelf[i], color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold, fontFamily = AppSans,
+                        Text(DemoShelf[i], color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Medium, fontFamily = AppSans,
                             maxLines = 2, modifier = Modifier.padding(horizontal = 8.dp))
                     }
                 }
             }
         }
         Spacer(Modifier.height(12.dp))
-        Text(stringResource(R.string.look_demo_section), color = Color.White, fontSize = 21.sp, fontWeight = FontWeight.Bold, fontFamily = AppSans)
+        Text(stringResource(R.string.look_demo_section), color = Color.White, fontSize = 21.sp, fontWeight = FontWeight.Medium, fontFamily = AppSans)
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             for (i in 0 until 3) Column(Modifier.width(140.dp)) {
                 DemoTile(i + 3, Modifier.size(140.dp).clip(RoundedCornerShape(4.dp)))
@@ -327,7 +327,7 @@ private fun ClassicMini(playing: Boolean, progress: State<Float>, modifier: Modi
     ) {
         Row(Modifier.fillMaxSize().padding(start = 56.dp, end = 14.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(DemoSong.TITLE, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold, fontFamily = AppSans, maxLines = 1)
+                Text(DemoSong.TITLE, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Medium, fontFamily = AppSans, maxLines = 1)
                 Text(DemoSong.ARTIST, color = Color.White.copy(alpha = 0.7f), fontSize = 12.sp, fontFamily = AppSans, maxLines = 1)
             }
             Glyph(R.drawable.ic_devices, 22.dp)
@@ -378,14 +378,14 @@ private fun ClassicPlayer(playing: Boolean, phases: DemoPhases, modifier: Modifi
         Spacer(Modifier.height(40.dp))
         Row(Modifier.fillMaxWidth().height(36.dp), verticalAlignment = Alignment.CenterVertically) {
             Glyph(Icons.Rounded.KeyboardArrowDown, 30.dp)
-            Text(DemoSong.ALBUM, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold, fontFamily = AppSans,
+            Text(DemoSong.ALBUM, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Medium, fontFamily = AppSans,
                 textAlign = TextAlign.Center, modifier = Modifier.weight(1f).padding(horizontal = 8.dp))
             Glyph(Icons.Rounded.MoreVert, 24.dp)
         }
         Spacer(Modifier.height(24.dp + 312.dp + 40.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(DemoSong.TITLE, color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold, fontFamily = AppSans, maxLines = 1)
+                Text(DemoSong.TITLE, color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Medium, fontFamily = AppSans, maxLines = 1)
                 Text(DemoSong.ARTIST, color = Color.White.copy(alpha = 0.7f), fontSize = 15.sp, fontFamily = AppSans, maxLines = 1)
             }
             Glyph(R.drawable.ic_add, 26.dp)
@@ -456,7 +456,7 @@ private fun ClassicLyricsCard(clock: DemoClock, phases: DemoPhases, open: () -> 
     ) {
         // The card's own title while it peeks.
         Text(
-            stringResource(R.string.lyrics_card_title), color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Bold, fontFamily = AppSans,
+            stringResource(R.string.lyrics_card_title), color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Medium, fontFamily = AppSans,
             modifier = Modifier.padding(start = 16.dp, top = 16.dp).graphicsLayer { alpha = 1f - lyrics() * 2f },
         )
         Column(Modifier.fillMaxSize().padding(horizontal = 24.dp).graphicsLayer { alpha = (lyrics() * 2f - 0.6f).coerceIn(0f, 1f) }) {
@@ -464,7 +464,7 @@ private fun ClassicLyricsCard(clock: DemoClock, phases: DemoPhases, open: () -> 
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Glyph(Icons.Rounded.KeyboardArrowDown, 30.dp)
                 Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(DemoSong.TITLE, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold, fontFamily = AppSans)
+                    Text(DemoSong.TITLE, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Medium, fontFamily = AppSans)
                     Text(DemoSong.ARTIST, color = Color.White.copy(alpha = 0.75f), fontSize = 13.sp, fontFamily = AppSans)
                 }
                 Glyph(Icons.Rounded.MoreVert, 24.dp)
@@ -483,7 +483,7 @@ private fun ClassicLyricsCard(clock: DemoClock, phases: DemoPhases, open: () -> 
                                     withStyle(SpanStyle(color = if (first + i < sungWords) Color.White else DemoSong.lyricsText)) { append(w.text) }
                                 }
                             },
-                            fontSize = 26.sp, lineHeight = 33.sp, fontWeight = FontWeight.Bold, fontFamily = AppSans,
+                            fontSize = 26.sp, lineHeight = 33.sp, fontWeight = FontWeight.Medium, fontFamily = AppSans,
                             modifier = Modifier.padding(bottom = 18.dp).onSizeChanged { heights[index] = it.height },
                         )
                     }
@@ -541,15 +541,15 @@ private fun ImmersiveHome() {
     val text = TextStyle(fontFamily = ImmersiveSans, color = Color.White)
     Column(Modifier.fillMaxSize().padding(start = 20.dp, end = 20.dp, top = 54.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.navigationbar_musicappitems_home_title), style = text, fontSize = 32.sp, fontWeight = FontWeight.Bold,
+            Text(stringResource(R.string.navigationbar_musicappitems_home_title), style = text, fontSize = 32.sp, fontWeight = FontWeight.Medium,
                 modifier = Modifier.weight(1f))
             Box(Modifier.size(34.dp).background(Color(0xFF7E57C2), CircleShape))
         }
-        Text(stringResource(R.string.look_demo_section), style = text, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
+        Text(stringResource(R.string.look_demo_section), style = text, fontSize = 20.sp, fontWeight = FontWeight.Medium)
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             for (i in 0 until 2) Box(Modifier.size(width = 220.dp, height = 280.dp).clip(RoundedCornerShape(14.dp))) {
                 DemoTile(i + 2, Modifier.fillMaxSize())
-                Text(DemoShelf[i + 1], style = text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold,
+                Text(DemoShelf[i + 1], style = text, fontSize = 15.sp, fontWeight = FontWeight.Medium,
                     modifier = Modifier.align(Alignment.BottomStart).padding(14.dp))
             }
         }
@@ -648,7 +648,7 @@ private fun ImmersivePlayer(clock: DemoClock, phases: DemoPhases, still: Boolean
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(Modifier.weight(1f)) {
-                Text(DemoSong.TITLE, style = text, fontSize = 20.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                Text(DemoSong.TITLE, style = text, fontSize = 20.sp, fontWeight = FontWeight.Medium, maxLines = 1)
                 Text(DemoSong.ARTIST, style = text, color = Color.White.copy(alpha = 0.62f), fontSize = 20.sp, maxLines = 1)
             }
             GlassDisc(Icons.Rounded.StarOutline)
@@ -659,7 +659,7 @@ private fun ImmersivePlayer(clock: DemoClock, phases: DemoPhases, still: Boolean
         Box(Modifier.fillMaxSize().graphicsLayer { alpha = lyrics() }) {
             Row(Modifier.padding(start = 24.dp + 48.dp + 12.dp, top = 54.dp, end = 24.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text(DemoSong.TITLE, style = text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(DemoSong.TITLE, style = text, fontSize = 15.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(DemoSong.ARTIST, style = text, color = Color.White.copy(alpha = 0.62f), fontSize = 15.sp, maxLines = 1)
                 }
                 GlassDisc(Icons.Rounded.StarOutline)
@@ -708,7 +708,7 @@ private fun ImmersiveLyrics(clock: DemoClock, phases: DemoPhases, modifier: Modi
     val heights = remember { mutableStateListOf(0, 0, 0) }
     val spec = tween<Float>(LYRIC_SETTLE_MS, easing = LYRIC_EASING)
     val scroll by animateFloatAsState(heights.take(active).sum().toFloat(), spec, label = "immersiveScroll")
-    val style = TextStyle(fontFamily = ImmersiveSans, fontWeight = FontWeight.Bold, fontSize = 30.sp, lineHeight = 36.sp)
+    val style = TextStyle(fontFamily = ImmersiveSans, fontWeight = FontWeight.Medium, fontSize = 30.sp, lineHeight = 36.sp)
     Box(
         modifier
             .fillMaxWidth()

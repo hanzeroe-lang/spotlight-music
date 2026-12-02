@@ -273,7 +273,7 @@ private fun AccountStep(onNext: () -> Unit, beforeSignIn: Boolean = false) {
                 }
                 if (selected && id == app.myspoti.api.account.AccountProviders.YTMUSIC && !ytm.signedIn) {
                     TextButton(onClick = { signingIn = true }) {
-                        Text(stringResource(R.string.settings_ytm_sign_in_title), color = accent, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.settings_ytm_sign_in_title), color = accent, fontWeight = FontWeight.Medium)
                     }
                 }
                 // The listen mirror, offered with the provider it counts on (off unless ticked).
@@ -437,8 +437,8 @@ private fun ExtensionsStep(onBrowse: () -> Unit, onLater: () -> Unit) {
 /** The setup's title, drawn in the chosen look. */
 @Composable
 private fun SetupTitle(text: String, modifier: Modifier = Modifier) {
-    if (isImmersive()) Text(text, style = Immersive.Title.copy(fontSize = 26.sp, fontWeight = FontWeight.SemiBold), modifier = modifier)
-    else Text(text, color = AppText, fontSize = 26.sp, fontWeight = FontWeight.Bold, modifier = modifier)
+    if (isImmersive()) Text(text, style = Immersive.Title.copy(fontSize = 26.sp, fontWeight = FontWeight.Medium), modifier = modifier)
+    else Text(text, color = AppText, fontSize = 26.sp, fontWeight = FontWeight.Medium, modifier = modifier)
 }
 
 @Composable
@@ -458,14 +458,14 @@ private fun SetupButton(text: String, onClick: () -> Unit, modifier: Modifier = 
         modifier = modifier,
     ) {
         Text(text, fontFamily = if (immersive) com.music.spotui.ui.look.ImmersiveSans else com.music.spotui.ui.theme.AppSans, fontSize = 16.sp,
-            fontWeight = if (immersive) FontWeight.SemiBold else FontWeight.Bold)
+            fontWeight = if (immersive) FontWeight.Medium else FontWeight.Medium)
     }
 }
 
 @Composable
 private fun SetupLinkButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     TextButton(onClick = onClick, modifier = modifier) {
-        Text(text, color = if (isImmersive()) Color.White else AppText, fontSize = 15.sp, fontWeight = FontWeight.SemiBold,
+        Text(text, color = if (isImmersive()) Color.White else AppText, fontSize = 15.sp, fontWeight = FontWeight.Medium,
             fontFamily = if (isImmersive()) com.music.spotui.ui.look.ImmersiveSans else com.music.spotui.ui.theme.AppSans)
     }
 }
@@ -514,7 +514,7 @@ private fun SetupRow(title: String, detail: String, on: Boolean, modifier: Modif
             label = "allowed",
         ) { allowed ->
             if (allowed) Icon(Icons.Default.CheckCircle, contentDescription = null, tint = accent, modifier = Modifier.padding(start = 12.dp).size(28.dp))
-            else TextButton(onClick = onEnable) { Text(stringResource(R.string.setup_enable), color = accent, fontWeight = FontWeight.Bold) }
+            else TextButton(onClick = onEnable) { Text(stringResource(R.string.setup_enable), color = accent, fontWeight = FontWeight.Medium) }
         }
     }
 }
@@ -522,7 +522,7 @@ private fun SetupRow(title: String, detail: String, on: Boolean, modifier: Modif
 @Composable
 private fun CardTitle(text: String) {
     if (isImmersive()) Text(text, style = Immersive.BodyStrong)
-    else Text(text, color = AppText, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+    else Text(text, color = AppText, fontSize = 16.sp, fontWeight = FontWeight.Medium)
 }
 
 @Composable

@@ -58,7 +58,7 @@ fun EqualizerScreen(navController: NavController) {
             IconButton(onClick = { navController.popBackStack() }) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.accessibility_navigate_back), tint = AppText)
             }
-            Text(stringResource(R.string.equalizer_title), color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.equalizer_title), color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Medium)
         }
         Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).navigationBarsPadding()) {
             Text(stringResource(R.string.equalizer_scope), color = AppMuted, fontSize = 12.sp,
@@ -82,7 +82,7 @@ fun EqualizerScreen(navController: NavController) {
                 onChange = { pref.setPreamp(ctx, it, save = false) }, onDone = { pref.save(ctx) })
             Text(stringResource(R.string.equalizer_preamp_detail), color = AppMuted, fontSize = 12.sp,
                 modifier = Modifier.padding(horizontal = 20.dp))
-            Text(stringResource(R.string.equalizer_reset), color = if (pref.enabled) AppAccent else AppMuted, fontSize = 14.sp, fontWeight = FontWeight.Bold,
+            Text(stringResource(R.string.equalizer_reset), color = if (pref.enabled) AppAccent else AppMuted, fontSize = 14.sp, fontWeight = FontWeight.Medium,
                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp).clip(RoundedCornerShape(50))
                     .clickable(enabled = pref.enabled) { pref.setPreset(ctx, EqPreset.FLAT) }.padding(horizontal = 12.dp, vertical = 8.dp))
 

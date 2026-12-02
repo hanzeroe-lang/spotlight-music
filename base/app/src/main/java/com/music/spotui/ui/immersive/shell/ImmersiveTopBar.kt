@@ -166,7 +166,7 @@ fun ImmersiveTopBar(
                 {
                     Text(
                         text = title,
-                        style = Immersive.Headline.copy(fontSize = 17.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold),
+                        style = Immersive.Headline.copy(fontSize = 17.sp, lineHeight = 22.sp, fontWeight = FontWeight.Medium),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         // Scrolls once the title has faded in (it is invisible, and still, before).

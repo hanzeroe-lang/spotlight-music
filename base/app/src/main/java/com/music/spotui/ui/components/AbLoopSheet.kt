@@ -50,13 +50,13 @@ fun AbLoopSheet(onDismiss: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.ab_loop_title), color = AppText, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.ab_loop_title), color = AppText, fontSize = 18.sp, fontWeight = FontWeight.Medium)
                 if (state.aMs != null || state.bMs != null) {
                     Text(
                         stringResource(R.string.ab_loop_clear),
                         color = AppAccent,
                         fontSize = 14.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        fontWeight = FontWeight.Medium,
                         modifier = Modifier.clip(RoundedCornerShape(50)).clickable { SongPlayer.clearAbLoop() }.padding(horizontal = 12.dp, vertical = 6.dp),
                     )
                 }
@@ -93,7 +93,7 @@ private fun AbPointRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Text(label, color = AppText, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+            Text(label, color = AppText, fontSize = 15.sp, fontWeight = FontWeight.Medium)
             Text(ms?.let(::formatAbMs) ?: "--:--", color = if (ms != null) AppAccent else AppMuted, fontSize = 13.sp)
         }
         if (ms != null) {
@@ -108,7 +108,7 @@ private fun AbPointRow(
                 .clickable(onClick = onSet)
                 .padding(horizontal = 16.dp, vertical = 8.dp),
         ) {
-            Text(label, color = Color.Black, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+            Text(label, color = Color.Black, fontSize = 13.sp, fontWeight = FontWeight.Medium)
         }
     }
 }

@@ -50,7 +50,7 @@ internal fun MetadataOrderList(look: SourceLook, rowPadding: Modifier = Modifier
             val asked = on && (id != MetadataOrder.SPOTIFY || signedIn)
             val name = MetadataOrder.name(id)
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().then(rowPadding)) {
-                Text("${i + 1}", color = look.muted, fontSize = 13.sp, fontWeight = FontWeight.Bold, modifier = Modifier.widthIn(min = 22.dp))
+                Text("${i + 1}", color = look.muted, fontSize = 13.sp, fontWeight = FontWeight.Medium, modifier = Modifier.widthIn(min = 22.dp))
                 Column(Modifier.weight(1f)) {
                     Text(name, style = look.name.copy(color = if (asked) look.text else look.muted), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     val line = when {
@@ -80,7 +80,7 @@ internal fun MetadataOrderList(look: SourceLook, rowPadding: Modifier = Modifier
         }
         if (order != MetadataOrder.ALL || off.isNotEmpty()) {
             TextButton(onClick = { MetadataPref.reset(ctx) }, modifier = rowPadding, contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)) {
-                Text(stringResource(R.string.metadata_reset), color = look.accent, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                Text(stringResource(R.string.metadata_reset), color = look.accent, fontSize = 13.sp, fontWeight = FontWeight.Medium)
             }
         }
     }

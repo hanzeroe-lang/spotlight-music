@@ -89,7 +89,7 @@ fun ExtensionPageScreen(navController: NavController, id: String) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.accessibility_navigate_back), tint = AppText)
             }
             Column {
-                Text(loaded?.getOrNull()?.title ?: e?.name ?: id, color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(loaded?.getOrNull()?.title ?: e?.name ?: id, color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(stringResource(R.string.ext_from, e?.name ?: id), color = AppMuted, fontSize = 12.sp, maxLines = 1)
             }
         }

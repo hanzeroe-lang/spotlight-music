@@ -134,7 +134,7 @@ private fun ImmersiveSourcePicker(c: SourceChoices, pick: (String) -> Unit, rese
 @Composable
 private fun ClassicSourcePicker(c: SourceChoices, pick: (String) -> Unit, reset: () -> Unit, modifier: Modifier) {
     Column(modifier.fillMaxWidth().selectableGroup()) {
-        Text(stringResource(R.string.source_pick_title), color = AppText, fontSize = 17.sp, fontWeight = FontWeight.Bold,
+        Text(stringResource(R.string.source_pick_title), color = AppText, fontSize = 17.sp, fontWeight = FontWeight.Medium,
             modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp))
         Text(stringResource(R.string.source_pick_detail), color = AppMuted, fontSize = 13.sp,
             modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 4.dp))

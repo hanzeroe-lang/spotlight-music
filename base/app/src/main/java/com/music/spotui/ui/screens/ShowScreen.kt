@@ -276,7 +276,7 @@ private fun Header(
                     text = show?.name?.takeIf { it.isNotBlank() } ?: fallbackName,
                     color = AppText,
                     fontSize = 24.sp,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.Medium,
                     maxLines = 3,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -341,7 +341,7 @@ private fun FollowPill(following: Boolean, onClick: () -> Unit) {
                 text = stringResource(if (following) R.string.show_following else R.string.show_follow),
                 color = AppText,
                 fontSize = 13.sp,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.Medium,
             )
         }
     }
@@ -357,7 +357,7 @@ private fun TabLabel(text: String, selected: Boolean, modifier: Modifier = Modif
             text = text,
             color = if (selected) AppText else AppText.copy(alpha = 0.6f),
             fontSize = 14.sp,
-            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+            fontWeight = if (selected) FontWeight.Medium else FontWeight.Normal,
         )
         Spacer(Modifier.height(6.dp))
         Box(
@@ -418,7 +418,7 @@ private fun EpisodeRow(
                     text = episode.title,
                     color = if (playing) AppAccent else AppText,
                     fontSize = 15.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    fontWeight = FontWeight.Medium,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -439,7 +439,7 @@ private fun EpisodeRow(
                             stringResource(R.string.episode_new),
                             color = AppAccent,
                             fontSize = 12.sp,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.Medium,
                         )
                         Spacer(Modifier.width(6.dp))
                         Text("•", color = AppText.copy(alpha = 0.4f), fontSize = 12.sp)

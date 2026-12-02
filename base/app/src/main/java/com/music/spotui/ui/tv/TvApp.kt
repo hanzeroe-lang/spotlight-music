@@ -482,7 +482,7 @@ internal fun TvSongsPage(entry: LibraryEntry, p: ContextPageModel, onPlay: () ->
             val playFocus = remember { FocusRequester() }
             Column(Modifier.width(TvDetailCover)) {
                 TvCover(cover, Modifier.size(TvDetailCover).shadow(24.dp, RoundedCornerShape(12.dp)), RoundedCornerShape(12.dp), seed = name)
-                Text(name, style = TvType.headlineSmall, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 2,
+                Text(name, style = TvType.headlineSmall, fontWeight = FontWeight.Medium, color = Color.White, maxLines = 2,
                     overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = TvSpace.default))
                 val owner = p.ownerName.ifBlank { entry.subtitle }
                 if (owner.isNotBlank()) Text(owner, style = TvType.titleSmall, color = TvAccent, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -524,7 +524,7 @@ internal fun TvPillButton(icon: ImageVector, label: String, filled: Boolean, mod
     ) {
         Icon(icon, null, tint = content, modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(6.dp))
-        Text(label, style = TvType.titleSmall, color = content, fontWeight = FontWeight.SemiBold)
+        Text(label, style = TvType.titleSmall, color = content, fontWeight = FontWeight.Medium)
     }
 }
 

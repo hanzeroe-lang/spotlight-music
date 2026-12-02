@@ -128,13 +128,13 @@ fun SavedInSheet(
                         modifier = Modifier.padding(end = 12.dp).size(24.dp).clickable { folders.removeAt(folders.lastIndex) },
                     )
                     Text(folder?.second ?: stringResource(R.string.add_to_playlist_saved_in_section_header), color = AppText,
-                        fontSize = 20.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        fontSize = 20.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 Text(
                     stringResource(R.string.add_to_playlist_new_playlist_button_text),
                     color = SpotifyGreen,
                     fontSize = 14.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    fontWeight = FontWeight.Medium,
                     modifier = Modifier.clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
@@ -169,7 +169,7 @@ fun SavedInSheet(
                         stringResource(R.string.create_playlist_create_button),
                         color = SpotifyGreen,
                         fontSize = 14.sp,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.Medium,
                         modifier = Modifier.clickable(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null,
@@ -276,7 +276,7 @@ fun SavedInSheet(
             Box(Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 8.dp), contentAlignment = Alignment.Center) {
                 Text(
                     stringResource(R.string.done),
-                    color = Color.Black, fontSize = 15.sp, fontWeight = FontWeight.Bold,
+                    color = Color.Black, fontSize = 15.sp, fontWeight = FontWeight.Medium,
                     modifier = Modifier.clip(RoundedCornerShape(50)).background(SpotifyGreen)
                         .clickable(onClick = onDismiss).padding(horizontal = 36.dp, vertical = 12.dp),
                 )

@@ -90,7 +90,7 @@ internal fun ImmersiveEpisodeRow(
                         if (isNew) {
                             Text(
                                 text = stringResource(R.string.episode_new),
-                                style = Immersive.Caption.copy(color = Immersive.Accent, fontWeight = FontWeight.Bold),
+                                style = Immersive.Caption.copy(color = Immersive.Accent, fontWeight = FontWeight.Medium),
                                 maxLines = 1,
                                 modifier = Modifier.padding(end = 6.dp),
                             )

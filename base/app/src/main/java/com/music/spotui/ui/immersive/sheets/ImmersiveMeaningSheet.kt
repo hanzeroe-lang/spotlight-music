@@ -283,6 +283,6 @@ private fun FooterPill(label: String, icon: @Composable () -> Unit, color: andro
     ) {
         icon()
         Spacer(Modifier.width(6.dp))
-        Text(label, style = Immersive.Subhead.copy(color = color, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold), maxLines = 1)
+        Text(label, style = Immersive.Subhead.copy(color = color, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium), maxLines = 1)
     }
 }

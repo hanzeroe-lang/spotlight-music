@@ -301,7 +301,7 @@ private fun UpdateDialog(
             androidx.compose.material3.Text(
                 androidx.compose.ui.res.stringResource(app.myspoti.engine.R.string.main_update_available),
                 color = AppText, fontFamily = com.music.spotui.ui.theme.AppSans,
-                fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, fontSize = 20.sp,
+                fontWeight = androidx.compose.ui.text.font.FontWeight.Medium, fontSize = 20.sp,
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                 modifier = Modifier.padding(top = 18.dp),
             )
@@ -344,13 +344,13 @@ private fun UpdateDialog(
                 androidx.compose.material3.Text(
                     button,
                     color = androidx.compose.ui.graphics.Color.Black, fontFamily = com.music.spotui.ui.theme.AppSans,
-                    fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, fontSize = 16.sp,
+                    fontWeight = androidx.compose.ui.text.font.FontWeight.Medium, fontSize = 16.sp,
                 )
             }
             androidx.compose.material3.Text(
                 androidx.compose.ui.res.stringResource(app.myspoti.engine.R.string.age_assurance_intro_cta_not_now),
                 color = AppText, fontFamily = com.music.spotui.ui.theme.AppSans,
-                fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, fontSize = 15.sp,
+                fontWeight = androidx.compose.ui.text.font.FontWeight.Medium, fontSize = 15.sp,
                 modifier = Modifier.padding(top = 8.dp).pressable(0.96f, onClick = onLater).padding(horizontal = 24.dp, vertical = 12.dp),
             )
         }

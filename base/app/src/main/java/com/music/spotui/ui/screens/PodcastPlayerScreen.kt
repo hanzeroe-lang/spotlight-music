@@ -239,7 +239,7 @@ fun PodcastPlayerScreen(navController: NavController) {
                         showName,
                         color = Color.White,
                         fontSize = 13.sp,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.Medium,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.titleMarquee(iterations = 3),
@@ -276,7 +276,7 @@ fun PodcastPlayerScreen(navController: NavController) {
                         text = title,
                         color = Color.White,
                         fontSize = 21.sp,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.Medium,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -318,7 +318,7 @@ fun PodcastPlayerScreen(navController: NavController) {
                         stringResource(R.string.player_speed_chip, speedLabel(SongPlayer.speed.value)),
                         color = Color.White,
                         fontSize = 12.sp,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.Medium,
                     )
                 }
                 SkipIcon(back = true)
@@ -377,7 +377,7 @@ private fun SkipIcon(back: Boolean) {
             text = "15",
             color = Color.White,
             fontSize = 10.sp,
-            fontWeight = FontWeight.Bold,
+            fontWeight = FontWeight.Medium,
             textAlign = TextAlign.Center,
         )
     }

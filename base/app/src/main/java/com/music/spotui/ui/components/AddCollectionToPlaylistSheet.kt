@@ -128,7 +128,7 @@ fun AddCollectionToPlaylistSheet(sourceUri: String, title: String, onDismiss: ()
     com.music.spotui.ui.components.LookSheet(onDismissRequest = onDismiss, sheetState = sheetState, containerColor = tone(0xFF1A1A1A)) {
         Column(modifier = Modifier.navigationBarsPadding().imePadding()) {
             Text(
-                title, color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                title, color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.padding(20.dp, 4.dp, 20.dp, 12.dp),
             )
             FindInListField(
@@ -189,7 +189,7 @@ fun AlbumOptionsSheet(albumUri: String, name: String, known: com.music.spotui.da
     val linkContext = LocalContext.current
     com.music.spotui.ui.components.LookSheet(onDismissRequest = onDismiss, containerColor = tone(0xFF282828)) {
         Column(Modifier.navigationBarsPadding().padding(bottom = 12.dp)) {
-            Text(name, color = AppText, fontSize = 18.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            Text(name, color = AppText, fontSize = 18.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.padding(20.dp, 0.dp, 20.dp, 8.dp))
             QueueListRows(albumUri, known, onDismiss)
             // Liked Songs has no playlist to copy from: only the albums.

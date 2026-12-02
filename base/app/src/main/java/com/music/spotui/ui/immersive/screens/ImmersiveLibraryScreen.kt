@@ -429,7 +429,7 @@ private fun LibraryHeader(
                 Icon(Icons.Rounded.SwapVert, contentDescription = null, tint = Immersive.Text, modifier = Modifier.size(18.dp))
                 Text(
                     text = stringResource(libraryOrderLabel(LibraryOrder.sort)),
-                    style = Immersive.Subhead.copy(color = Immersive.Text, fontWeight = FontWeight.SemiBold),
+                    style = Immersive.Subhead.copy(color = Immersive.Text, fontWeight = FontWeight.Medium),
                     modifier = Modifier.padding(start = 6.dp),
                 )
             }

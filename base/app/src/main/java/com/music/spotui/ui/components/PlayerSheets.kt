@@ -214,7 +214,7 @@ fun DevicesSheet(onDismiss: () -> Unit) {
         Column(modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(bottom = 16.dp)) {
             Text(
                 stringResource(R.string.listen_on),
-                color = AppText, fontSize = 22.sp, fontWeight = FontWeight.Bold,
+                color = AppText, fontSize = 22.sp, fontWeight = FontWeight.Medium,
                 modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
             )
             // The output playing now, the song, and its quality (tap: what plays, and change it).
@@ -225,7 +225,7 @@ fun DevicesSheet(onDismiss: () -> Unit) {
             ) {
                 Column(Modifier.weight(1f)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(activeDeviceLabel(), color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Bold,
+                        Text(activeDeviceLabel(), color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Medium,
                             maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
                         if (remote == null) Text(
                             stringResource(streamingLabel(com.music.spotui.data.preferences.getStreamingQuality(context, com.music.spotui.data.DataSaver.metered))),
@@ -347,7 +347,7 @@ fun QualitySheet(onDismiss: () -> Unit) {
     }
     com.music.spotui.ui.components.LookSheet(onDismissRequest = onDismiss, containerColor = SheetColor) {
         Column(Modifier.fillMaxWidth().verticalScroll(androidx.compose.foundation.rememberScrollState()).navigationBarsPadding().padding(bottom = 16.dp)) {
-            Text(stringResource(R.string.quality_sheet_title), color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Bold,
+            Text(stringResource(R.string.quality_sheet_title), color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Medium,
                 modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp))
             val text = now
             Text(
@@ -402,7 +402,7 @@ private fun JamSection(onDismiss: () -> Unit) {
     }
     fun failed() = android.widget.Toast.makeText(context, context.getString(R.string.jam_failed), android.widget.Toast.LENGTH_SHORT).show()
     Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp)) {
-        Text(stringResource(R.string.jam_title), color = AppText, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+        Text(stringResource(R.string.jam_title), color = AppText, fontSize = 18.sp, fontWeight = FontWeight.Medium)
         val s = session
         if (s != null) {
             Text(stringResource(R.string.jam_members, s.members.size), color = Green, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))
@@ -506,7 +506,7 @@ fun SleepTimerSheet(onDismiss: () -> Unit) {
         Column(modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(bottom = 16.dp)) {
             Text(
                 stringResource(R.string.context_menu_sleep_timer),
-                color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Bold,
+                color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Medium,
                 modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
             )
             val endOfTrack = stringResource(R.string.context_menu_sleep_timer_end_of_track)
@@ -528,7 +528,7 @@ fun SleepTimerSheet(onDismiss: () -> Unit) {
             if (active) {
                 Text(
                     stringResource(R.string.context_menu_sleep_timer_turn_off),
-                    color = Green, fontSize = 16.sp, fontWeight = FontWeight.Bold,
+                    color = Green, fontSize = 16.sp, fontWeight = FontWeight.Medium,
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable { SongPlayer.setSleepTimer(null); onDismiss() }
@@ -566,7 +566,7 @@ fun QueueSheet(contextName: String, onDismiss: () -> Unit) {
         Column(modifier = Modifier.fillMaxWidth().fillMaxHeight(0.92f).navigationBarsPadding()) {
             Row(verticalAlignment = Alignment.Top, modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp)) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(stringResource(R.string.action_queue_label), color = AppText, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.action_queue_label), color = AppText, fontSize = 22.sp, fontWeight = FontWeight.Medium)
                     if (contextName.isNotBlank()) Row(modifier = Modifier.padding(top = 4.dp)) {
                         Text(stringResource(R.string.playing_on), color = AppText.copy(alpha = 0.7f), fontSize = 14.sp)
                         Text(contextName, color = AppText, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -630,7 +630,7 @@ private fun PillButton(label: String, onClick: () -> Unit) {
             .background(tone(0xFF3E3E3E))
             .clickable(onClick = onClick)
             .padding(horizontal = 18.dp, vertical = 8.dp),
-    ) { Text(label, color = AppText, fontSize = 14.sp, fontWeight = FontWeight.Bold) }
+    ) { Text(label, color = AppText, fontSize = 14.sp, fontWeight = FontWeight.Medium) }
 }
 
 private val QueueHeaderHeight = 48.dp
@@ -880,7 +880,7 @@ private fun QueueList(
                     }
                     if (e.queuedSection) Text(
                         stringResource(R.string.clear_queue),
-                        color = AppText, fontSize = 13.sp, fontWeight = FontWeight.Bold,
+                        color = AppText, fontSize = 13.sp, fontWeight = FontWeight.Medium,
                         modifier = Modifier
                             .padding(end = 20.dp)
                             .clickable {
@@ -1016,7 +1016,7 @@ private fun SwipeLeftToRemove(enabled: Boolean, onRemove: () -> Unit, content: @
 @Composable
 private fun SheetHeader(text: String) {
     Text(
-        text, color = AppText, fontSize = 15.sp, fontWeight = FontWeight.Bold,
+        text, color = AppText, fontSize = 15.sp, fontWeight = FontWeight.Medium,
         modifier = Modifier.padding(horizontal = 20.dp),
     )
 }

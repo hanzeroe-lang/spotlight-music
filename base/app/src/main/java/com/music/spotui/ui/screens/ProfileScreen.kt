@@ -159,7 +159,7 @@ fun ProfileScreen(navController: NavController, userId: String, userName: String
                 )
                 Spacer(Modifier.height(14.dp))
                 com.music.spotui.ui.components.FitText(p?.name ?: userName, fontSize = 28.sp, minSize = 18.sp,
-                    fontWeight = FontWeight.Bold, maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                    fontWeight = FontWeight.Medium, maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                 com.music.spotui.ui.components.UserBadgesRow(badgeState, Modifier.padding(top = 8.dp))
                 if (p != null) {
                     Row(Modifier.padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -183,7 +183,7 @@ fun ProfileScreen(navController: NavController, userId: String, userName: String
                     Spacer(Modifier.height(14.dp))
                     Text(
                         stringResource(R.string.stats_listening_stats),
-                        color = AppText, fontSize = 14.sp, fontWeight = FontWeight.Bold,
+                        color = AppText, fontSize = 14.sp, fontWeight = FontWeight.Medium,
                         modifier = Modifier.clip(RoundedCornerShape(50))
                             .border(1.dp, AppMuted, RoundedCornerShape(50))
                             .pressable(0.96f) { navController.navigate(com.music.spotui.ui.navigation.Routes.Recap.route) }
@@ -192,7 +192,7 @@ fun ProfileScreen(navController: NavController, userId: String, userName: String
                     Spacer(Modifier.height(10.dp))
                     Text(
                         stringResource(R.string.extensions_title),
-                        color = AppText, fontSize = 14.sp, fontWeight = FontWeight.Bold,
+                        color = AppText, fontSize = 14.sp, fontWeight = FontWeight.Medium,
                         modifier = Modifier.clip(RoundedCornerShape(50))
                             .border(1.dp, AppMuted, RoundedCornerShape(50))
                             .pressable(0.96f) { navController.navigate(com.music.spotui.ui.navigation.Routes.Extensions.route) }
@@ -208,7 +208,7 @@ fun ProfileScreen(navController: NavController, userId: String, userName: String
                     Spacer(Modifier.height(14.dp))
                     Text(
                         stringResource(if (f) R.string.curation_button_following_state_text else R.string.curation_button_follow_state_text),
-                        color = AppText, fontSize = 14.sp, fontWeight = FontWeight.Bold,
+                        color = AppText, fontSize = 14.sp, fontWeight = FontWeight.Medium,
                         modifier = Modifier.clip(RoundedCornerShape(50))
                             .border(1.dp, if (f) AppText else AppMuted, RoundedCornerShape(50))
                             .pressable(0.96f) {
@@ -233,7 +233,7 @@ fun ProfileScreen(navController: NavController, userId: String, userName: String
             p.publicPlaylists.isNotEmpty() -> {
                 item {
                     Text(stringResource(R.string.profile_public_playlists), color = AppText, fontSize = 20.sp,
-                        fontWeight = FontWeight.Bold, modifier = Modifier.padding(16.dp, 12.dp))
+                        fontWeight = FontWeight.Medium, modifier = Modifier.padding(16.dp, 12.dp))
                 }
                 items(p.publicPlaylists, key = { it.uri }) { pl ->
                     Row(

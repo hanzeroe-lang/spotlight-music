@@ -147,7 +147,7 @@ fun EpisodeScreen(navController: NavController, episodeId: String, fallbackName:
                         text = episode?.title?.takeIf { it.isNotBlank() } ?: fallbackName,
                         color = AppText,
                         fontSize = 24.sp,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.Medium,
                         maxLines = 3,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.padding(horizontal = 16.dp),
@@ -172,7 +172,7 @@ fun EpisodeScreen(navController: NavController, episodeId: String, fallbackName:
                                 text = episode?.singer.orEmpty(),
                                 color = AppText,
                                 fontSize = 13.sp,
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = FontWeight.Medium,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                             )
@@ -227,7 +227,7 @@ fun EpisodeScreen(navController: NavController, episodeId: String, fallbackName:
                                     modifier = Modifier.size(18.dp),
                                 )
                                 Spacer(Modifier.width(6.dp))
-                                Text(stringResource(if (playing) R.string.notif_action_pause else R.string.episode_play), color = Color.Black, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                                Text(stringResource(if (playing) R.string.notif_action_pause else R.string.episode_play), color = Color.Black, fontSize = 14.sp, fontWeight = FontWeight.Medium)
                             }
                         }
                     }
@@ -269,7 +269,7 @@ fun EpisodeScreen(navController: NavController, episodeId: String, fallbackName:
                             text = stringResource(if (expanded) R.string.episode_show_less else R.string.episode_show_more),
                             color = AppText,
                             fontSize = 13.sp,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.Medium,
                             modifier = Modifier.clickable { expanded = !expanded },
                         )
                     }

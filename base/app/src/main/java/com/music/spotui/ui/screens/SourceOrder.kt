@@ -52,7 +52,7 @@ internal class SourceLook(
 ) {
     companion object {
         val Classic = SourceLook(AppText, AppMuted, AppAccent,
-            TextStyle(color = AppText, fontSize = 15.sp, fontWeight = FontWeight.SemiBold), TextStyle(color = AppMuted, fontSize = 12.sp))
+            TextStyle(color = AppText, fontSize = 15.sp, fontWeight = FontWeight.Medium), TextStyle(color = AppMuted, fontSize = 12.sp))
     }
 }
 
@@ -79,7 +79,7 @@ internal fun SourceOrderList(action: Action, withAccount: Boolean, look: SourceL
             Column(Modifier.fillMaxWidth().then(rowPadding)) {
                 Text(stringResource(R.string.source_pick_active, name), style = look.line.copy(color = look.accent))
                 TextButton(onClick = { Extensions.setSessionSource(null) }, contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)) {
-                    Text(stringResource(R.string.source_pick_reset), color = look.accent, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.source_pick_reset), color = look.accent, fontSize = 13.sp, fontWeight = FontWeight.Medium)
                 }
             }
         }
@@ -115,7 +115,7 @@ private fun MoveArrows(action: Action, id: String, i: Int, count: Int, look: Sou
 
 @Composable
 private fun Rank(n: Int, look: SourceLook) =
-    Text("$n", color = look.muted, fontSize = 13.sp, fontWeight = FontWeight.Bold, modifier = Modifier.widthIn(min = 22.dp))
+    Text("$n", color = look.muted, fontSize = 13.sp, fontWeight = FontWeight.Medium, modifier = Modifier.widthIn(min = 22.dp))
 
 @Composable
 private fun SourceRow(

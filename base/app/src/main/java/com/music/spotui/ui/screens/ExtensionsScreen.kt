@@ -251,10 +251,10 @@ private fun Tabs(selected: Int, updates: Int, onSelect: (Int) -> Unit) {
                 modifier = Modifier.weight(1f).clip(RoundedCornerShape(8.dp)).clickable { onSelect(i) }.padding(top = 10.dp),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(stringResource(label), color = if (i == selected) AppText else AppMuted, fontSize = 15.sp, fontWeight = if (i == selected) FontWeight.Bold else FontWeight.Normal)
+                    Text(stringResource(label), color = if (i == selected) AppText else AppMuted, fontSize = 15.sp, fontWeight = if (i == selected) FontWeight.Medium else FontWeight.Normal)
                     if (i == 1 && updates > 0) {
                         Spacer(Modifier.width(6.dp))
-                        Text(updates.toString(), color = Color.Black, fontSize = 11.sp, fontWeight = FontWeight.Bold,
+                        Text(updates.toString(), color = Color.Black, fontSize = 11.sp, fontWeight = FontWeight.Medium,
                             modifier = Modifier.clip(RoundedCornerShape(50)).background(AppAccent).padding(horizontal = 6.dp))
                     }
                 }
@@ -312,9 +312,9 @@ private fun CategoryChips(categories: List<Category>, selected: Category?, onSel
 @Composable
 private fun EmptyState() {
     Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)) {
-        Text(stringResource(R.string.extensions_empty_title), color = AppText, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+        Text(stringResource(R.string.extensions_empty_title), color = AppText, fontSize = 17.sp, fontWeight = FontWeight.Medium)
         Text(stringResource(R.string.extensions_empty_body), color = AppMuted, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))
-        GuideLink(Modifier.padding(top = 10.dp)) { Text(it, color = com.music.spotui.ui.theme.AppAccent, fontSize = 14.sp, fontWeight = FontWeight.Bold) }
+        GuideLink(Modifier.padding(top = 10.dp)) { Text(it, color = com.music.spotui.ui.theme.AppAccent, fontSize = 14.sp, fontWeight = FontWeight.Medium) }
     }
 }
 
@@ -327,7 +327,7 @@ private fun RepoHeader(repo: ExtensionStore.Repo, onRefresh: () -> Unit, onRemov
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(repo.catalog?.name ?: runCatching { java.net.URI(repo.url).host }.getOrNull() ?: repo.url, color = AppText, fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                        fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
                     Spacer(Modifier.width(8.dp))
                     if (official) ExtPill(stringResource(R.string.extensions_official_badge), Color.Black, AppAccent)
                     else ExtPill(stringResource(R.string.extensions_repo_yours), Warning, Warning.copy(alpha = 0.15f))
@@ -351,7 +351,7 @@ private fun GitHubHeader(repo: ExtensionStore.Repo, onRefresh: () -> Unit) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(stringResource(R.string.extensions_github_title), color = AppText, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.extensions_github_title), color = AppText, fontSize = 16.sp, fontWeight = FontWeight.Medium)
                     Spacer(Modifier.width(8.dp))
                     ExtPill(stringResource(R.string.extensions_repo_community), Warning, Warning.copy(alpha = 0.15f))
                 }
@@ -385,7 +385,7 @@ private fun StoreRow(
         ExtIcon(e.id, e.name, iconOf(repo, e), null)
         Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(e.name, color = AppText, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                Text(e.name, color = AppText, fontSize = 15.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
                 Spacer(Modifier.width(6.dp))
                 VersionPill(e.version)
             }
@@ -425,7 +425,7 @@ private fun AreaSection(
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 18.dp, bottom = 4.dp)) {
         Icon(areaIcon(area), null, tint = AppAccent, modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(10.dp))
-        Text(stringResource(areaLabel(area)), color = AppText, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+        Text(stringResource(areaLabel(area)), color = AppText, fontSize = 17.sp, fontWeight = FontWeight.Medium)
     }
     // The exclusive actions of this area: who acts now.
     val exclusive = Action.entries.filter { it.area == area && it.mode == app.myspoti.extensions.Mode.EXCLUSIVE }
@@ -458,7 +458,7 @@ private fun AreaSection(
     // Who did what here lately.
     val recent = remember(activity, area) { activity.filter { it.area == area }.takeLast(3).asReversed() }
     if (recent.isNotEmpty()) {
-        Text(stringResource(R.string.area_activity), color = AppMuted, fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 20.dp, top = 6.dp))
+        Text(stringResource(R.string.area_activity), color = AppMuted, fontSize = 11.sp, fontWeight = FontWeight.Medium, modifier = Modifier.padding(start = 20.dp, top = 6.dp))
         recent.forEach { a ->
             val on = Extensions.registry.value.find(a.extensionId)?.enabled == true
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp)) {
@@ -489,7 +489,7 @@ private fun InstalledRow(e: InstalledExtension, error: String?, status: app.mysp
         }
         Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(e.name, color = if (e.enabled) AppText else AppMuted, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                Text(e.name, color = if (e.enabled) AppText else AppMuted, fontSize = 15.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
                 Spacer(Modifier.width(6.dp))
                 VersionPill(e.version)
                 if (update) { Spacer(Modifier.width(4.dp)); ExtPill(stringResource(R.string.extensions_update_badge), AppAccent, AppAccent.copy(alpha = 0.18f)) }

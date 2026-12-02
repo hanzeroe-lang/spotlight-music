@@ -260,7 +260,7 @@ private fun ArtistOverviewContent(
                         text = displayName,
                         fontSize = 44.sp,
                         minSize = 24.sp,
-                        fontWeight = FontWeight.ExtraBold,
+                        fontWeight = FontWeight.Medium,
                         maxLines = 2,
                     )
                     if (overview.verified) Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 6.dp)) {
@@ -271,7 +271,7 @@ private fun ArtistOverviewContent(
                             Icon(Icons.Default.Check, contentDescription = null, tint = Color.Black, modifier = Modifier.size(13.dp))
                         }
                         Spacer(Modifier.width(6.dp))
-                        Text(stringResource(R.string.verified_artist), color = AppText, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.verified_artist), color = AppText, fontSize = 14.sp, fontWeight = FontWeight.Medium)
                     }
                 }
             }
@@ -332,7 +332,7 @@ private fun ArtistOverviewContent(
                             text = stringResource(if (SongPlayer.library["spotify:artist:${overview.id}"] ?: following) R.string.curation_button_following_state_text else R.string.curation_button_follow_state_text),
                             color = AppText,
                             fontSize = 13.sp,
-                            fontWeight = FontWeight.SemiBold,
+                            fontWeight = FontWeight.Medium,
                         )
                     }
                     if (onSpotify) Spacer(Modifier.width(16.dp))
@@ -404,7 +404,7 @@ private fun ArtistOverviewContent(
                     }
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
-                        Text(stringResource(R.string.artist_liked_songs), color = AppText, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.artist_liked_songs), color = AppText, fontSize = 16.sp, fontWeight = FontWeight.Medium)
                         Text(
                             androidx.compose.ui.res.pluralStringResource(R.plurals.artist_liked_songs_count, likedByArtist.size, likedByArtist.size, displayName),
                             color = AppText.copy(alpha = 0.7f), fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
@@ -421,7 +421,7 @@ private fun ArtistOverviewContent(
                     text = stringResource(R.string.artist_popular_tracks),
                     color = AppText,
                     fontSize = 20.sp,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.Medium,
                     modifier = Modifier.padding(16.dp, 8.dp, 16.dp, 4.dp),
                 )
             }
@@ -449,7 +449,7 @@ private fun ArtistOverviewContent(
                             .clickable { showAllPopular = !showAllPopular }
                             .padding(horizontal = 20.dp, vertical = 8.dp),
                     ) {
-                        Text(if (showAllPopular) stringResource(R.string.profile_bio_show_less) else stringResource(R.string.audiobook_series_see_more_button), color = AppText, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                        Text(if (showAllPopular) stringResource(R.string.profile_bio_show_less) else stringResource(R.string.audiobook_series_see_more_button), color = AppText, fontSize = 14.sp, fontWeight = FontWeight.Medium)
                     }
                 }
             }
@@ -501,7 +501,7 @@ private fun ArtistOverviewContent(
                                 text = stringResource(R.string.monthly_listeners_text, grouped(it)),
                                 color = AppText,
                                 fontSize = 15.sp,
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = FontWeight.Medium,
                                 modifier = Modifier.padding(14.dp, 12.dp, 14.dp, 4.dp),
                             )
                         }
@@ -571,7 +571,7 @@ private fun ArtistOverviewContent(
                 modifier = Modifier.wideClickable(horizontal = 12.dp, vertical = 15.dp) { navController.navigateUp() }.size(26.dp),
             )
             Text(
-                displayName, color = AppText, fontSize = 18.sp, fontWeight = FontWeight.Bold,
+                displayName, color = AppText, fontSize = 18.sp, fontWeight = FontWeight.Medium,
                 maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                 modifier = Modifier.weight(1f).padding(end = 26.dp).titleMarquee(iterations = 3),
@@ -670,7 +670,7 @@ private fun SectionHeader(title: String) {
         text = title,
         color = AppText,
         fontSize = 20.sp,
-        fontWeight = FontWeight.Bold,
+        fontWeight = FontWeight.Medium,
         maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
         modifier = Modifier.padding(16.dp, 20.dp, 16.dp, 8.dp),
     )
@@ -728,7 +728,7 @@ private fun ReleaseRow(album: AlbumsModel, onClick: () -> Unit) {
         )
         Spacer(Modifier.width(14.dp))
         Column(modifier = Modifier.weight(1f)) {
-            Text(text = album.name, color = AppText, fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+            Text(text = album.name, color = AppText, fontSize = 17.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
             val kind = when (album.type.uppercase()) {
                 "SINGLE" -> stringResource(R.string.album_type_single); "EP" -> stringResource(R.string.album_type_ep)
                 "COMPILATION" -> stringResource(R.string.album_type_compilation); "" -> ""
@@ -755,7 +755,7 @@ private fun ShowAllButton(onClick: () -> Unit) {
         
         .padding(20.dp, 8.dp),
     ) {
-        Text(text = stringResource(R.string.composer_section_button_show_all), color = AppText, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+        Text(text = stringResource(R.string.composer_section_button_show_all), color = AppText, fontSize = 13.sp, fontWeight = FontWeight.Medium)
     }
 }
 
@@ -817,7 +817,7 @@ fun ArtistReleasesScreen(navController: NavController, artistName: String, artis
                         text = stringResource(R.string.releases_title),
                         color = AppText,
                         fontSize = 20.sp,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.Medium,
                     )
                 }
             }
@@ -881,7 +881,7 @@ private fun ReleaseSectionHeader(title: String) {
         text = title,
         color = AppText,
         fontSize = 22.sp,
-        fontWeight = FontWeight.Bold,
+        fontWeight = FontWeight.Medium,
         maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
         modifier = Modifier.padding(16.dp, 18.dp, 16.dp, 8.dp),
     )
@@ -901,7 +901,7 @@ private fun ReleaseFilterChip(label: String, selected: Boolean, onClick: () -> U
             text = label,
             color = if (selected) Color.Black else AppText,
             fontSize = 14.sp,
-            fontWeight = FontWeight.Bold,
+            fontWeight = FontWeight.Medium,
             maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
         )
     }

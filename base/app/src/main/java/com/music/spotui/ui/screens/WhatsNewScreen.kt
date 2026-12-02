@@ -179,7 +179,7 @@ internal fun WhatsNewOptionsSheet(item: WhatsNewItem, saved: Boolean, onDismiss:
     val episode = item.album == null
     com.music.spotui.ui.components.LookSheet(onDismissRequest = onDismiss, containerColor = tone(0xFF282828)) {
         Column(Modifier.navigationBarsPadding().padding(bottom = 12.dp)) {
-            Text(item.title, color = AppText, fontSize = 18.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            Text(item.title, color = AppText, fontSize = 18.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.padding(20.dp, 0.dp, 20.dp, 8.dp))
             com.music.spotui.ui.components.OptionRow(
                 if (saved) Icons.Filled.CheckCircle else Icons.Outlined.AddCircleOutline,
@@ -280,7 +280,7 @@ fun WhatsNewScreen(navController: NavController) {
             )
             Text(
                 stringResource(R.string.whats_new_title),
-                fontWeight = FontWeight.Bold, color = AppText, fontSize = 24.sp, maxLines = 1,
+                fontWeight = FontWeight.Medium, color = AppText, fontSize = 24.sp, maxLines = 1,
                 overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 4.dp),
             )
         }
@@ -306,7 +306,7 @@ fun WhatsNewScreen(navController: NavController) {
             sections == null && feed.failure != null -> Column(Modifier.padding(20.dp)) {
                 Text(stringResource(R.string.whats_new_failed, feed.failure.orEmpty()), color = AppMuted, fontSize = 14.sp)
                 Text(
-                    stringResource(R.string.home_retry), color = AppText, fontSize = 14.sp, fontWeight = FontWeight.Bold,
+                    stringResource(R.string.home_retry), color = AppText, fontSize = 14.sp, fontWeight = FontWeight.Medium,
                     modifier = Modifier.padding(top = 12.dp).clickable { attempt++ },
                 )
             }
@@ -326,7 +326,7 @@ private fun LazyListScope.section(title: Int, list: List<WhatsNewItem>, navContr
     if (list.isEmpty()) return
     item(key = "title:$title") {
         Text(
-            stringResource(title), color = AppText, fontSize = 18.sp, fontWeight = FontWeight.Bold,
+            stringResource(title), color = AppText, fontSize = 18.sp, fontWeight = FontWeight.Medium,
             modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 6.dp),
         )
     }
@@ -354,7 +354,7 @@ private fun WhatsNewRow(item: WhatsNewItem, onClick: () -> Unit) {
             modifier = Modifier.size(64.dp).clip(RoundedCornerShape(4.dp)).background(tone(0xFF282828)),
         )
         Column(Modifier.padding(start = 12.dp).weight(1f)) {
-            Text(item.title, color = if (playback.current) AppAccent else AppText, fontSize = 16.sp, fontWeight = FontWeight.Bold,
+            Text(item.title, color = if (playback.current) AppAccent else AppText, fontSize = 16.sp, fontWeight = FontWeight.Medium,
                 maxLines = 2, overflow = TextOverflow.Ellipsis)
             Text(whatsNewSubtitle(item), color = AppMuted, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             val date = whatsNewDate(item)

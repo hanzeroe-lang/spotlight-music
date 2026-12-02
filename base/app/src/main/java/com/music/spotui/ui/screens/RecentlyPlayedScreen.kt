@@ -152,7 +152,7 @@ fun RecentlyPlayedScreen(navController: NavController) {
             )
             Text(
                 stringResource(R.string.recents_title),
-                fontWeight = FontWeight.Bold, color = AppText, fontSize = 24.sp, maxLines = 1,
+                fontWeight = FontWeight.Medium, color = AppText, fontSize = 24.sp, maxLines = 1,
                 overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 4.dp),
             )
         }
@@ -216,7 +216,7 @@ fun RecentlyPlayedScreen(navController: NavController) {
 private fun DayHeader(dayMs: Long?) {
     Text(
         dayLabel(dayMs),
-        color = AppText, fontSize = 18.sp, fontWeight = FontWeight.Bold,
+        color = AppText, fontSize = 18.sp, fontWeight = FontWeight.Medium,
         modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 6.dp),
     )
 }
@@ -258,7 +258,7 @@ private fun GroupRow(group: RecentGroup, expanded: Boolean, onToggle: () -> Unit
             val count = countLabel(group.count, group.saved)
             Text(
                 group.context.title.ifBlank { count },
-                color = AppText, fontSize = 16.sp, fontWeight = FontWeight.Bold,
+                color = AppText, fontSize = 16.sp, fontWeight = FontWeight.Medium,
                 maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
             if (group.context.title.isNotBlank()) {

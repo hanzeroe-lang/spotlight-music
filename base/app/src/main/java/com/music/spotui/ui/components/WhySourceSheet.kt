@@ -37,7 +37,7 @@ fun WhySourceSheet(trackId: String, detected: String?, onDismiss: () -> Unit) {
     }
     LookSheet(onDismissRequest = onDismiss, containerColor = tone(0xFF282828)) {
         Column(Modifier.fillMaxWidth().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(bottom = 16.dp)) {
-            Text(stringResource(R.string.why_source_title), color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Bold,
+            Text(stringResource(R.string.why_source_title), color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Medium,
                 modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp))
             if (a == null) {
                 Line(stringResource(R.string.why_source_none), muted = true)
@@ -81,7 +81,7 @@ private fun outcomeLabel(key: String): String = stringResource(when (key) {
 })
 
 @Composable
-private fun Head(text: String) = Text(text, color = AppText, fontSize = 15.sp, fontWeight = FontWeight.Bold,
+private fun Head(text: String) = Text(text, color = AppText, fontSize = 15.sp, fontWeight = FontWeight.Medium,
     modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 2.dp))
 
 @Composable

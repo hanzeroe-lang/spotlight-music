@@ -84,7 +84,7 @@ fun LookStep(onNext: () -> Unit, offer: LookOffer? = null) {
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(stringResource(if (offer != null) R.string.look_offer_title else R.string.setup_look_title), style = text, fontSize = 26.sp,
-                fontWeight = if (immersive) FontWeight.SemiBold else FontWeight.Bold)
+                fontWeight = if (immersive) FontWeight.Medium else FontWeight.Medium)
             Text(stringResource(R.string.setup_look_subtitle), style = text, color = subtle, fontSize = 14.sp)
             LookSegments(look, immersive, family, choose)
             Box(Modifier.fillMaxWidth().weight(1f)) {
@@ -134,7 +134,7 @@ fun LookStep(onNext: () -> Unit, offer: LookOffer? = null) {
                 modifier = Modifier.fillMaxWidth().height(50.dp),
             ) {
                 Text(stringResource(if (offer != null) R.string.look_offer_try else R.string.setup_continue), fontFamily = family, fontSize = 16.sp,
-                    fontWeight = if (immersive) FontWeight.SemiBold else FontWeight.Bold)
+                    fontWeight = if (immersive) FontWeight.Medium else FontWeight.Medium)
             }
             if (offer != null) {
                 TextButton(onClick = offer.onKeep, modifier = Modifier.fillMaxWidth()) {
@@ -182,7 +182,7 @@ private fun LookSegments(look: Look, immersive: Boolean, family: androidx.compos
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text(stringResource(option.nameRes()), color = ink, fontFamily = family, fontSize = 15.sp,
-                    fontWeight = if (immersive) FontWeight.SemiBold else FontWeight.Bold)
+                    fontWeight = if (immersive) FontWeight.Medium else FontWeight.Medium)
                 Text(stringResource(option.detailRes()), color = ink.copy(alpha = 0.72f), fontFamily = family, fontSize = 11.sp,
                     lineHeight = 14.sp, textAlign = TextAlign.Center, minLines = 2, maxLines = 2)
             }

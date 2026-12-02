@@ -114,7 +114,7 @@ private fun <T> QualityGroup(
         return
     }
     Column(modifier.fillMaxWidth().selectableGroup()) {
-        Text(title, color = AppText, fontSize = 17.sp, fontWeight = FontWeight.Bold,
+        Text(title, color = AppText, fontSize = 17.sp, fontWeight = FontWeight.Medium,
             modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp))
         Text(detail, color = AppMuted, fontSize = 13.sp,
             modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 4.dp))
@@ -217,7 +217,7 @@ private fun NeedSourceDialog() {
             androidx.compose.material3.TextButton(onClick = {
                 close()
                 DownloadAsk.openRoute.tryEmit(com.music.spotui.ui.navigation.Routes.Extensions.route)
-            }) { Text(stringResource(R.string.setup_ext_browse), color = accent, fontWeight = FontWeight.Bold) }
+            }) { Text(stringResource(R.string.setup_ext_browse), color = accent, fontWeight = FontWeight.Medium) }
         },
         dismissButton = {
             androidx.compose.material3.TextButton(onClick = close) { Text(stringResource(R.string.add_to_playlist_button_cancel), color = ink) }

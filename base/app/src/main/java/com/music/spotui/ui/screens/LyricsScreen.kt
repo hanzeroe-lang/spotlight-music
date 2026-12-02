@@ -388,7 +388,7 @@ private fun LyricLineText(
                     color = shownPalette.text,
                     fontSize = fontSize,
                     lineHeight = fontSize * 1.25f,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.Medium,
                     textAlign = align,
                     onTextLayout = { layout = it },
                     modifier = Modifier.fillMaxWidth().then(underline),
@@ -398,7 +398,7 @@ private fun LyricLineText(
                     color = shownPalette.highlight,
                     fontSize = fontSize,
                     lineHeight = fontSize * 1.25f,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.Medium,
                     textAlign = align,
                     onTextLayout = { fill = it },
                     modifier = Modifier.fillMaxWidth().drawWithContent {
@@ -424,7 +424,7 @@ private fun LyricLineText(
                 color = color,
                 fontSize = fontSize,
                 lineHeight = fontSize * 1.25f,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.Medium,
                 textAlign = align,
                 onTextLayout = { layout = it },
                 modifier = Modifier.fillMaxWidth().then(underline),
@@ -564,7 +564,7 @@ fun LyricsScreen(
                 Icon(Icons.Default.KeyboardArrowDown, contentDescription = stringResource(R.string.lyrics_fullscreen_close_button_readout_value), tint = palette.highlight, modifier = Modifier.size(32.dp))
             }
             Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.weight(1f)) {
-                Text(title, color = palette.highlight, fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(title, color = palette.highlight, fontSize = 14.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(artist, color = palette.highlight.copy(alpha = 0.75f), fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             meaning?.takeIf { !it.about.isNullOrBlank() }?.let { m ->
@@ -614,7 +614,7 @@ fun LyricsScreen(
                 }
             is LyricsViewModel.State.NotFound ->
                 Box(Modifier.weight(1f).fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) {
-                    Text(stringResource(R.string.lyrics_fullscreen_no_lyrics_error_version_two), color = palette.highlight, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.lyrics_fullscreen_no_lyrics_error_version_two), color = palette.highlight, fontSize = 18.sp, fontWeight = FontWeight.Medium)
                 }
             is LyricsViewModel.State.Loaded -> {
                 val l = state.lyrics
@@ -822,7 +822,7 @@ private fun LyricsChip(label: String, icon: Painter?, active: Boolean, loading: 
             label,
             color = if (active) palette.background else palette.highlight,
             fontSize = 13.sp,
-            fontWeight = FontWeight.Bold,
+            fontWeight = FontWeight.Medium,
             maxLines = 1,
             softWrap = false,
         )
@@ -983,7 +983,7 @@ fun InlineLyrics(
                 stringResource(if (l.uncapped) R.string.lyrics_card_title else R.string.lyrics_card_title_preview),
                 color = palette.highlight,
                 fontSize = 16.sp,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.Medium,
                 modifier = Modifier.weight(1f),
             )
             CardIconButton(palette, stringResource(R.string.lyrics_share), { Icon(painterResource(R.drawable.ic_share), null, tint = palette.highlight, modifier = Modifier.size(16.dp)) }) {
@@ -1021,7 +1021,7 @@ fun InlineLyrics(
                     .clickable { onExpand() }
                     .padding(16.dp, 8.dp),
             ) {
-                Text(stringResource(R.string.lyrics_card_show_lyrics_button), color = palette.background, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.lyrics_card_show_lyrics_button), color = palette.background, fontSize = 13.sp, fontWeight = FontWeight.Medium)
             }
         }
     }

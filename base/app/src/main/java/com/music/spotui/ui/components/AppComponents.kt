@@ -318,7 +318,7 @@ fun MiniPlayer() {
                         .graphicsLayer { alpha = if (page == 1) blend?.wordsAlpha() ?: 1f else 1f }) {
                         if (remote == null) {
                             Text(
-                                text = if (adPlaying) stringResource(R.string.ad_playing) else (m.title), color = Color.White, fontSize = 13.sp, lineHeight = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                                text = if (adPlaying) stringResource(R.string.ad_playing) else (m.title), color = Color.White, fontSize = 13.sp, lineHeight = 15.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                                 // Once per song then rests: the mini player is always on screen.
                                 modifier = Modifier.titleMarquee(iterations = 1),
                             )
@@ -355,7 +355,7 @@ fun MiniPlayer() {
                             // Playing on another device: "Title • Artist", then the device in green.
                             Text(
                                 text = androidx.compose.ui.text.buildAnnotatedString {
-                                    pushStyle(androidx.compose.ui.text.SpanStyle(fontWeight = FontWeight.Bold, color = Color.White))
+                                    pushStyle(androidx.compose.ui.text.SpanStyle(fontWeight = FontWeight.Medium, color = Color.White))
                                     append(m.title)
                                     pop()
                                     pushStyle(androidx.compose.ui.text.SpanStyle(color = Color.White.copy(alpha = 0.7f)))

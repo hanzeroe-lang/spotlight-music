@@ -123,7 +123,7 @@ fun DownloadsScreen(navController: NavController) {
             modifier = Modifier.fillMaxSize().padding(horizontal = 32.dp),
         ) {
             Image(painterResource(R.drawable.downloads_cover), null, modifier = Modifier.size(120.dp).clip(RoundedCornerShape(6.dp)))
-            Text(stringResource(R.string.downloads_empty_title), color = AppText, fontSize = 22.sp, fontWeight = FontWeight.Bold,
+            Text(stringResource(R.string.downloads_empty_title), color = AppText, fontSize = 22.sp, fontWeight = FontWeight.Medium,
                 textAlign = TextAlign.Center, modifier = Modifier.padding(top = 24.dp))
             Text(stringResource(R.string.downloads_empty_subtitle), color = AppMuted, fontSize = 14.sp,
                 textAlign = TextAlign.Center, modifier = Modifier.padding(top = 8.dp))
@@ -138,7 +138,7 @@ fun DownloadsScreen(navController: NavController) {
                         painterResource(R.drawable.downloads_cover), null,
                         modifier = Modifier.align(Alignment.CenterHorizontally).size(200.dp).clip(RoundedCornerShape(6.dp)),
                     )
-                    Text(title, color = AppText, fontSize = 26.sp, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 20.dp))
+                    Text(title, color = AppText, fontSize = 26.sp, fontWeight = FontWeight.Medium, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 20.dp))
                     val n = tracks.size
                     val size = Formatter.formatShortFileSize(context, OfflineStore.totalBytes())
                     Text(pluralStringResource(R.plurals.local_files_count, n, n) + " · " + stringResource(R.string.downloads_size, size),
@@ -305,6 +305,6 @@ fun DownloadsScreen(navController: NavController) {
 
 @Composable
 private fun SectionTitle(text: String) {
-    Text(text, color = AppText, fontSize = 18.sp, fontWeight = FontWeight.Bold,
+    Text(text, color = AppText, fontSize = 18.sp, fontWeight = FontWeight.Medium,
         modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 4.dp))
 }

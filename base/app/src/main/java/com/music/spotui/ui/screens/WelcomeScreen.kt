@@ -107,7 +107,7 @@ fun WelcomeScreen(onLogin: () -> Unit) {
                         .background(tone(0xFF181818)),
                 )
                 Spacer(Modifier.height(28.dp))
-                Text(stringResource(R.string.brand_name), color = AppText, fontFamily = AppSans, fontWeight = FontWeight.ExtraBold, fontSize = 40.sp,
+                Text(stringResource(R.string.brand_name), color = AppText, fontFamily = AppSans, fontWeight = FontWeight.Medium, fontSize = 40.sp,
                     modifier = Modifier.rise(1))
                 Spacer(Modifier.height(12.dp))
                 Box(Modifier.rise(2)) { Features() }
@@ -137,14 +137,14 @@ fun WelcomeScreen(onLogin: () -> Unit) {
                         .background(AppAccent),
                 ) {
                     Text(stringResource(if (choosesAccount) R.string.welcome_start else R.string.welcome_login), color = Color.Black, fontFamily = AppSans,
-                        fontWeight = FontWeight.Bold, fontSize = 17.sp)
+                        fontWeight = FontWeight.Medium, fontSize = 17.sp)
                 }
                 // Or the whole setup of another device of the user's, by its QR code (same Wi-Fi).
                 var passing by remember { mutableStateOf(false) }
                 var passFocused by remember { mutableStateOf(false) }
                 Text(
                     stringResource(R.string.pass_sign_in_with_device),
-                    color = AppText, fontFamily = AppSans, fontWeight = FontWeight.SemiBold, fontSize = 15.sp,
+                    color = AppText, fontFamily = AppSans, fontWeight = FontWeight.Medium, fontSize = 15.sp,
                     modifier = Modifier.padding(top = 10.dp)
                         .onFocusChanged { passFocused = it.isFocused }
                         .pressable(0.96f, onClick = { passing = true })
@@ -210,7 +210,7 @@ private fun Features() {
             },
             label = "feature",
         ) { i ->
-            Text(features[i], color = AppText, fontFamily = AppSans, fontWeight = FontWeight.Bold, fontSize = 19.sp,
+            Text(features[i], color = AppText, fontFamily = AppSans, fontWeight = FontWeight.Medium, fontSize = 19.sp,
                 textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 2.dp))
         }
     }

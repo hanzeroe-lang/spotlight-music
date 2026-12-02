@@ -450,7 +450,7 @@ private fun SkipButton(back: Boolean, onClick: () -> Unit) {
         )
         Text(
             text = "15",
-            style = Immersive.Caption.copy(fontSize = 12.sp, lineHeight = 12.sp, fontWeight = FontWeight.Bold),
+            style = Immersive.Caption.copy(fontSize = 12.sp, lineHeight = 12.sp, fontWeight = FontWeight.Medium),
             color = Color.White,
             textAlign = TextAlign.Center,
         )
@@ -489,7 +489,7 @@ private fun SpeedChip(label: String, onClick: () -> Unit) {
             }
             .padding(horizontal = 16.dp),
     ) {
-        Text(label, style = Immersive.Subhead.copy(fontWeight = FontWeight.Bold), color = LocalPlayerTint.current, maxLines = 1)
+        Text(label, style = Immersive.Subhead.copy(fontWeight = FontWeight.Medium), color = LocalPlayerTint.current, maxLines = 1)
     }
 }
 

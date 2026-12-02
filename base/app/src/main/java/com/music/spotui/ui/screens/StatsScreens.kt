@@ -147,7 +147,7 @@ internal fun SpotifyStatsTab(navController: NavController) {
                                     com.music.spotui.ui.components.ProfileAvatar(
                                         url = spotifyImageUrl(a.images.best(300)?.url), name = a.name, size = 120.dp)
                                     Spacer(Modifier.height(8.dp))
-                                    Text("${i + 1}. ${a.name}", color = AppText, fontSize = 14.sp, fontWeight = FontWeight.Bold,
+                                    Text("${i + 1}. ${a.name}", color = AppText, fontSize = 14.sp, fontWeight = FontWeight.Medium,
                                         maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
                                 }
                             }
@@ -182,7 +182,7 @@ internal fun SpotifyStatsTab(navController: NavController) {
 
 @Composable
 private fun StatsSectionTitle(text: String) =
-    Text(text, color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(16.dp, 18.dp, 16.dp, 10.dp))
+    Text(text, color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Medium, modifier = Modifier.padding(16.dp, 18.dp, 16.dp, 10.dp))
 
 /** Minutes played per calendar week on this phone (the recap's own counter), the current week last and highlighted. */
 @Composable
@@ -196,7 +196,7 @@ internal fun WeeklyMinutesChart(modifier: Modifier = Modifier) {
     val pattern = android.text.format.DateFormat.getBestDateTimePattern(java.util.Locale.getDefault(), "dMMM")
     val format = remember(pattern) { java.text.SimpleDateFormat(pattern, java.util.Locale.getDefault()) }
     Column(modifier.padding(16.dp, 8.dp)) {
-        Text(stringResource(R.string.stats_weekly_minutes), color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+        Text(stringResource(R.string.stats_weekly_minutes), color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Medium)
         Text(stringResource(R.string.stats_this_week, w.last().minutes), color = StatsSubtle, fontSize = 13.sp,
             modifier = Modifier.padding(top = 2.dp, bottom = 12.dp))
         Row(Modifier.fillMaxWidth().height(120.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.Bottom) {
@@ -249,7 +249,7 @@ fun ArtistTopBadge(artistId: String, modifier: Modifier = Modifier) {
     ) {
         Icon(Icons.Filled.EmojiEvents, contentDescription = null, tint = AppAccent, modifier = Modifier.size(16.dp))
         Spacer(Modifier.width(6.dp))
-        Text(stringResource(text, n), color = AppText, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+        Text(stringResource(text, n), color = AppText, fontSize = 13.sp, fontWeight = FontWeight.Medium)
     }
 }
 
@@ -273,7 +273,7 @@ fun FriendActivityScreen(navController: NavController) {
             androidx.compose.material3.IconButton(onClick = { navController.popBackStack() }) {
                 Icon(androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.accessibility_navigate_back), tint = AppText)
             }
-            Text(stringResource(R.string.friends_title), fontWeight = FontWeight.Bold, color = AppText, fontSize = 22.sp, maxLines = 1,
+            Text(stringResource(R.string.friends_title), fontWeight = FontWeight.Medium, color = AppText, fontSize = 22.sp, maxLines = 1,
                 overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
             Icon(Icons.Filled.Refresh, stringResource(R.string.friends_refresh), tint = AppText,
                 modifier = Modifier.size(40.dp).clip(CircleShape).clickable { state = null; attempt++ }.padding(8.dp))
@@ -314,7 +314,7 @@ private fun FriendRow(f: FriendActivity, now: Long, navController: NavController
                 // The name takes the room and the time sits at the end, by the cover (a spacer of
                 // its own shared the room with the name and left the time halfway on wide screens).
                 Box(Modifier.weight(1f)) {
-                    Text(f.user.name, color = AppText, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1,
+                    Text(f.user.name, color = AppText, fontSize = 15.sp, fontWeight = FontWeight.Medium, maxLines = 1,
                         overflow = TextOverflow.Ellipsis, modifier = Modifier.clickable(onClick = openProfile))
                 }
                 if (f.isNowPlaying(now)) {

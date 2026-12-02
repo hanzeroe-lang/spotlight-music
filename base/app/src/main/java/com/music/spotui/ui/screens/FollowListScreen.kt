@@ -76,7 +76,7 @@ fun FollowListScreen(navController: NavController, userId: String, followers: Bo
                 )
                 Text(
                     stringResource(if (followers) R.string.profile_followers_title else R.string.profile_following_title),
-                    color = AppText, fontSize = 22.sp, fontWeight = FontWeight.Bold,
+                    color = AppText, fontSize = 22.sp, fontWeight = FontWeight.Medium,
                 )
             }
         }

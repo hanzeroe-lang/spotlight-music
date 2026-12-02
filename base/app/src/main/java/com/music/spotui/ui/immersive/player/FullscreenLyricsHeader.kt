@@ -62,7 +62,7 @@ internal fun FullscreenLyricsHeader(state: ImmersivePlayerState, onCollapse: () 
             }
             Column(Modifier.weight(1f).graphicsLayer { alpha = state.blend?.wordsAlpha() ?: 1f }) {
                 Text(
-                    state.title, style = Immersive.Title.copy(fontSize = 18.sp, fontWeight = FontWeight.Bold),
+                    state.title, style = Immersive.Title.copy(fontSize = 18.sp, fontWeight = FontWeight.Medium),
                     color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 )
                 Text(

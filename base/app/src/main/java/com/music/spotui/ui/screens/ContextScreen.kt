@@ -883,7 +883,7 @@ private fun ContextContent(navController: NavController, vm: ContextViewModel, p
                 }
                 val details: @Composable () -> Unit = {
                     Column(modifier = Modifier.padding(horizontal = 16.dp)) {
-                        com.music.spotui.ui.components.FitText(p.name, fontSize = 26.sp, minSize = 18.sp, fontWeight = FontWeight.Bold, maxLines = 2)
+                        com.music.spotui.ui.components.FitText(p.name, fontSize = 26.sp, minSize = 18.sp, fontWeight = FontWeight.Medium, maxLines = 2)
                         if (p.description.isNotBlank()) {
                             Spacer(Modifier.height(8.dp))
                             Text(com.music.spotui.ui.components.rememberLinkedText(p.description, com.music.spotui.ui.theme.AppAccent), color = AppText.copy(alpha = 0.7f), fontSize = 14.sp, maxLines = 3, overflow = TextOverflow.Ellipsis)
@@ -916,7 +916,7 @@ private fun ContextContent(navController: NavController, vm: ContextViewModel, p
                                 Text(
                                     if (crew.size <= 2) crew.joinToString(", ") { it.name }
                                     else stringResource(R.string.playlist_members_more, crew.first().name, crew.size - 1),
-                                    color = AppText, fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                                    color = AppText, fontSize = 14.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis,
                                 )
                             }
                         } else if (p.ownerName.isNotBlank()) {
@@ -943,7 +943,7 @@ private fun ContextContent(navController: NavController, vm: ContextViewModel, p
                                     )
                                     Spacer(Modifier.width(8.dp))
                                 }
-                                Text(p.ownerName, color = AppText, fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(p.ownerName, color = AppText, fontSize = 14.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                         }
                         if (p.metaLine.isNotBlank() || p.explicit) {
@@ -1231,7 +1231,7 @@ private fun ContextContent(navController: NavController, vm: ContextViewModel, p
             val additions = com.music.spotui.data.local.LocalPlaylists.additions[playlistId].orEmpty()
             if (additions.isNotEmpty()) {
                 item {
-                    Text(stringResource(R.string.local_added_section), color = AppText, fontSize = 18.sp, fontWeight = FontWeight.Bold,
+                    Text(stringResource(R.string.local_added_section), color = AppText, fontSize = 18.sp, fontWeight = FontWeight.Medium,
                         modifier = Modifier.padding(16.dp, 20.dp, 16.dp, 4.dp))
                 }
                 localItems(additions, p.name) { com.music.spotui.data.local.LocalPlaylists.removeFromSpotify(playlistId, it.key) }
@@ -1279,7 +1279,7 @@ private fun ContextContent(navController: NavController, vm: ContextViewModel, p
             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.accessibility_navigate_back), tint = AppText)
         }
         // Centred, as on the artist page.
-        Text(p.name, color = AppText, fontSize = 18.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis,
+        Text(p.name, color = AppText, fontSize = 18.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis,
             textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.weight(1f).padding(end = 56.dp).titleMarquee(iterations = 3))
     }
     // Opened from a collaborative-playlist invitation (…?pt=): the playlist is joined from here.
@@ -1312,7 +1312,7 @@ private fun ContextContent(navController: NavController, vm: ContextViewModel, p
                     }
                 }
             },
-        ) { Text(stringResource(R.string.playlist_invite_join), fontWeight = FontWeight.Bold) }
+        ) { Text(stringResource(R.string.playlist_invite_join), fontWeight = FontWeight.Medium) }
     }
     androidx.compose.material3.SnackbarHost(
         hostState = snackbar,
@@ -1366,12 +1366,12 @@ private fun androidx.compose.foundation.lazy.LazyListScope.recommendedItems(vm: 
         LaunchedEffect(p.uri) { vm.loadRecs(p) }
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(16.dp, 28.dp, 8.dp, 4.dp)) {
             Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.recommended_songs), color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.recommended_songs), color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Medium)
                 Text(stringResource(if (p.tracks.isEmpty()) R.string.recommended_songs_from_name else R.string.recommended_songs_from_songs),
                     color = AppMuted, fontSize = 13.sp)
             }
             androidx.compose.material3.TextButton(onClick = { vm.loadRecs(p, refresh = true) }) {
-                Text(stringResource(R.string.recommended_songs_refresh), color = AppText, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.recommended_songs_refresh), color = AppText, fontWeight = FontWeight.Medium)
             }
         }
     }
@@ -1430,7 +1430,7 @@ internal fun MembersSheet(
 ) {
     com.music.spotui.ui.components.LookSheet(onDismissRequest = onDismiss, containerColor = tone(0xFF282828)) {
         Column(Modifier.navigationBarsPadding().padding(bottom = 12.dp)) {
-            Text(stringResource(R.string.playlist_members_title), color = AppText, fontSize = 18.sp, fontWeight = FontWeight.Bold,
+            Text(stringResource(R.string.playlist_members_title), color = AppText, fontSize = 18.sp, fontWeight = FontWeight.Medium,
                 modifier = Modifier.padding(20.dp, 0.dp, 20.dp, 12.dp))
             members.forEach { m ->
                 Row(
@@ -1805,7 +1805,7 @@ private fun SimilarAlbums(navController: NavController, firstTrackId: String, al
     }
     if (albums.isEmpty()) return
     Column(Modifier.padding(top = 24.dp)) {
-        Text(stringResource(R.string.more_like_this), color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Bold,
+        Text(stringResource(R.string.more_like_this), color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Medium,
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
         androidx.compose.foundation.lazy.LazyRow(
             contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp),

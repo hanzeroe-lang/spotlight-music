@@ -372,7 +372,7 @@ private fun ShortcutGrid(navController: NavController, items: List<HomeItem>, pl
                             text = item.name,
                             style = Immersive.Subhead.copy(
                                 color = if (playing) Immersive.Accent else Immersive.Text,
-                                fontWeight = FontWeight.SemiBold,
+                                fontWeight = FontWeight.Medium,
                                 lineHeight = 17.sp,
                                 // Two balanced lines rather than a lone word under the rest.
                                 lineBreak = androidx.compose.ui.text.style.LineBreak.Heading,

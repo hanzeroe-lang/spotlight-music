@@ -159,7 +159,7 @@ internal fun ImmersiveStateButton(
     ) {
         Text(
             stringResource(label),
-            style = Immersive.Subhead.copy(color = content, fontWeight = FontWeight.SemiBold),
+            style = Immersive.Subhead.copy(color = content, fontWeight = FontWeight.Medium),
             maxLines = 1,
         )
     }

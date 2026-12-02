@@ -126,7 +126,7 @@ fun EpisodeOptionsSheet(
                     modifier = Modifier.size(52.dp).clip(RoundedCornerShape(4.dp)),
                 )
                 Column(Modifier.weight(1f).padding(start = 12.dp)) {
-                    Text(song.title, color = AppText, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text(song.title, color = AppText, fontSize = 15.sp, fontWeight = FontWeight.Medium, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     Text(song.singer, color = AppText.copy(alpha = 0.65f), fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
@@ -247,12 +247,12 @@ fun PodcastSpeedSheet(onDismiss: () -> Unit) {
         Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(bottom = 20.dp)) {
             Text(
                 stringResource(R.string.playback_speed),
-                color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Bold,
+                color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Medium,
                 modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
             )
             Text(
                 text = stringResource(R.string.player_speed_chip, speedLabel(current)),
-                color = Accent, fontSize = 40.sp, fontWeight = FontWeight.Bold,
+                color = Accent, fontSize = 40.sp, fontWeight = FontWeight.Medium,
                 modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center,
             )
@@ -297,7 +297,7 @@ fun PodcastSpeedSheet(onDismiss: () -> Unit) {
                             text = speedLabel(speed),
                             color = if (selected) Color.Black else AppText,
                             fontSize = 15.sp,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.Medium,
                         )
                     }
                 }

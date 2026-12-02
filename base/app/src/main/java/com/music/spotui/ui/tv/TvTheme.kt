@@ -59,10 +59,10 @@ internal object TvSpace {
 /** Text styles after Jetcaster TV's typography (sizes and line heights), in the system font. */
 internal object TvType {
     private val base = TextStyle(color = TvTitle)
-    val displayMedium = base.copy(fontSize = 42.sp, lineHeight = 52.sp, fontWeight = FontWeight.Bold)
-    val headlineLarge = base.copy(fontSize = 32.sp, lineHeight = 40.sp, fontWeight = FontWeight.Bold)
-    val headlineSmall = base.copy(fontSize = 24.sp, lineHeight = 32.sp, fontWeight = FontWeight.SemiBold)
-    val titleLarge = base.copy(fontSize = 22.sp, lineHeight = 28.sp, fontWeight = FontWeight.SemiBold)
+    val displayMedium = base.copy(fontSize = 42.sp, lineHeight = 52.sp, fontWeight = FontWeight.Medium)
+    val headlineLarge = base.copy(fontSize = 32.sp, lineHeight = 40.sp, fontWeight = FontWeight.Medium)
+    val headlineSmall = base.copy(fontSize = 24.sp, lineHeight = 32.sp, fontWeight = FontWeight.Medium)
+    val titleLarge = base.copy(fontSize = 22.sp, lineHeight = 28.sp, fontWeight = FontWeight.Medium)
     val titleMedium = base.copy(fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium)
     val titleSmall = base.copy(fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium)
     val bodyLarge = base.copy(fontSize = 16.sp, lineHeight = 24.sp)

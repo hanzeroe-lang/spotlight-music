@@ -27,7 +27,7 @@ fun ErrorRetry(message: String, modifier: Modifier = Modifier, onRetry: () -> Un
     Column(modifier.fillMaxWidth().padding(24.dp, 40.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Text(message, color = AppText, fontSize = 15.sp, textAlign = TextAlign.Center)
         Spacer(Modifier.height(14.dp))
-        Text(stringResource(R.string.retry_button), color = com.music.spotui.ui.theme.AppBackground, fontSize = 14.sp, fontWeight = FontWeight.Bold,
+        Text(stringResource(R.string.retry_button), color = com.music.spotui.ui.theme.AppBackground, fontSize = 14.sp, fontWeight = FontWeight.Medium,
             modifier = Modifier.clip(RoundedCornerShape(50)).background(AppText)
                 .pressable(0.96f) { onRetry() }.padding(horizontal = 22.dp, vertical = 10.dp))
     }

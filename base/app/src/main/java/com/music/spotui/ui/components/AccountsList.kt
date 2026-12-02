@@ -93,7 +93,7 @@ fun AccountsList(onLeave: () -> Unit = {}) {
                 Column(Modifier.weight(1f).padding(start = 14.dp)) {
                     Text(
                         name?.takeIf { it.isNotBlank() } ?: stringResource(if (account.known || (active && spotifySignedIn)) R.string.spotify_account else R.string.accounts_not_signed_in),
-                        color = look.text, fontSize = 16.sp, fontWeight = if (active) FontWeight.Bold else FontWeight.Normal,
+                        color = look.text, fontSize = 16.sp, fontWeight = if (active) FontWeight.Medium else FontWeight.Normal,
                         maxLines = 1, overflow = TextOverflow.Ellipsis,
                     )
                     val plan = when (premium) {
@@ -194,7 +194,7 @@ fun AccountsSheet(onDismiss: () -> Unit, onLeave: () -> Unit = onDismiss) {
     val look = accountsLook()
     LookSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = tone(0xFF282828)) {
         Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(bottom = 16.dp)) {
-            Text(stringResource(R.string.accounts_title), color = look.text, fontSize = 18.sp, fontWeight = FontWeight.Bold,
+            Text(stringResource(R.string.accounts_title), color = look.text, fontSize = 18.sp, fontWeight = FontWeight.Medium,
                 modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp))
             // Switching or adding leaves the screens: the sheet goes, and whatever opened it.
             AccountsList(onLeave = onLeave)

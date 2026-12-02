@@ -104,7 +104,7 @@ fun ArtistChooserHost() {
     val dismiss = { ArtistChooser.artists = emptyList() }
     com.music.spotui.ui.components.LookSheet(onDismissRequest = dismiss, containerColor = tone(0xFF282828)) {
         Column(Modifier.navigationBarsPadding().padding(bottom = 12.dp)) {
-            Text(stringResource(R.string.choose_artist), color = AppText, fontSize = 18.sp, fontWeight = FontWeight.Bold,
+            Text(stringResource(R.string.choose_artist), color = AppText, fontSize = 18.sp, fontWeight = FontWeight.Medium,
                 modifier = Modifier.padding(20.dp, 0.dp, 20.dp, 12.dp))
             artists.forEach { a ->
                 // The picture comes in after the name: the sheet opens at once.

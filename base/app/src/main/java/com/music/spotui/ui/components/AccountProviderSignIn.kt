@@ -59,7 +59,7 @@ fun YtmSignInDialog(onDismiss: () -> Unit) {
                 IconButton(onClick = onDismiss) {
                     Icon(Icons.Default.Close, contentDescription = stringResource(R.string.settings_sign_in_close), tint = Color.White)
                 }
-                Text(stringResource(R.string.settings_ytm_sign_in_title), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.settings_ytm_sign_in_title), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Medium)
             }
             AndroidView(
                 modifier = Modifier.fillMaxWidth().weight(1f),

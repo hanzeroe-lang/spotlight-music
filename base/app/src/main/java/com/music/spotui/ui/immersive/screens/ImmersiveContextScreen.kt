@@ -1069,7 +1069,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.immersiveRecommended(
                 )
             }
             androidx.compose.material3.TextButton(onClick = { vm.loadRecs(p, refresh = true) }) {
-                Text(stringResource(R.string.recommended_songs_refresh), color = Immersive.Accent, fontWeight = FontWeight.SemiBold)
+                Text(stringResource(R.string.recommended_songs_refresh), color = Immersive.Accent, fontWeight = FontWeight.Medium)
             }
         }
     }
@@ -1141,6 +1141,6 @@ private fun InviteJoinBar(vm: ContextViewModel, p: ContextPageModel, modifier: M
                     }
                 }
             },
-        ) { Text(stringResource(R.string.playlist_invite_join), fontWeight = FontWeight.Bold) }
+        ) { Text(stringResource(R.string.playlist_invite_join), fontWeight = FontWeight.Medium) }
     }
 }

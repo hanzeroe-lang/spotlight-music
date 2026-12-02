@@ -331,7 +331,7 @@ internal fun rememberEnabler(): (String, Boolean) -> Unit {
 
 @Composable
 internal fun PromptHeader(text: Int) =
-    Text(stringResource(text).uppercase(), color = AppAccent, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp, modifier = Modifier.padding(top = 12.dp, bottom = 2.dp))
+    Text(stringResource(text).uppercase(), color = AppAccent, fontSize = 11.sp, fontWeight = FontWeight.Medium, letterSpacing = 1.sp, modifier = Modifier.padding(top = 12.dp, bottom = 2.dp))
 
 /** An action's icon on a small tile, in the warning colour when it is critical. */
 @Composable
@@ -349,7 +349,7 @@ internal fun ActionRow(a: Ask, new: Boolean = false) {
         ActionTile(a)
         Column(Modifier.weight(1f).padding(horizontal = 10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(askLabel(a)), color = if (a.critical) Warning else AppText, fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
+                Text(stringResource(askLabel(a)), color = if (a.critical) Warning else AppText, fontSize = 14.sp, fontWeight = FontWeight.Medium,
                     maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
                 if (a.critical) { androidx.compose.foundation.layout.Spacer(Modifier.size(6.dp)); ExtPill(stringResource(R.string.action_critical), Color.Black, Warning) }
                 if (new) { androidx.compose.foundation.layout.Spacer(Modifier.size(6.dp)); ExtPill(stringResource(R.string.extensions_prompt_new), AppAccent, AppAccent.copy(alpha = 0.15f)) }
@@ -391,7 +391,7 @@ internal fun ExtIcon(id: String, name: String, iconUrl: String?, bytes: ByteArra
     }
     val icon = bitmap
     Box(Modifier.size(size).clip(RoundedCornerShape(size / 4)).background(tint), contentAlignment = Alignment.Center) {
-        Text(name.firstOrNull { it.isLetterOrDigit() }?.uppercase() ?: "?", color = Color.White, fontWeight = FontWeight.Bold, fontSize = (size.value * 0.42f).sp)
+        Text(name.firstOrNull { it.isLetterOrDigit() }?.uppercase() ?: "?", color = Color.White, fontWeight = FontWeight.Medium, fontSize = (size.value * 0.42f).sp)
         when {
             icon != null -> Image(icon, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
             iconUrl != null && iconUrl.startsWith("https://") && !com.music.spotui.data.DataSaver.active ->
@@ -497,7 +497,7 @@ internal fun Page(titleRes: Int?, navController: NavController, title: String? =
             IconButton(onClick = { navController.popBackStack() }) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.accessibility_navigate_back), tint = AppText)
             }
-            Text(title ?: stringResource(titleRes!!), color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(title ?: stringResource(titleRes!!), color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         top()
         Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).navigationBarsPadding()) { content() }
@@ -514,7 +514,7 @@ internal fun ExtSection(title: String) {
             modifier = Modifier.padding(start = 36.dp, end = 20.dp, top = 18.dp, bottom = 6.dp))
         return
     }
-    Text(title.uppercase(), color = AppAccent, fontSize = 12.sp, fontWeight = FontWeight.Bold,
+    Text(title.uppercase(), color = AppAccent, fontSize = 12.sp, fontWeight = FontWeight.Medium,
         letterSpacing = 1.sp, modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 8.dp))
 }
 

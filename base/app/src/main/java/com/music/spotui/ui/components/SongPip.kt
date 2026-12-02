@@ -118,14 +118,14 @@ fun PipSong() {
             )
             Spacer(Modifier.height(8.dp))
         }
-        Text(title, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold, maxLines = 1,
+        Text(title, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Medium, maxLines = 1,
             overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
         Text(artist, color = Color.White.copy(alpha = 0.7f), fontSize = 11.sp, maxLines = 1,
             overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
         if (line != null) {
             Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(line, color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 4,
+                    Text(line, color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Medium, maxLines = 4,
                         overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
                     if (next != null) {
                         Spacer(Modifier.height(6.dp))

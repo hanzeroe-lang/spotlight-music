@@ -158,7 +158,7 @@ fun PlaylistOptionsSheet(
                     modifier = Modifier.size(52.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(4.dp)),
                 )
                 Column(Modifier.weight(1f).padding(start = 12.dp)) {
-                    Text(page.name, color = AppText, fontSize = 16.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(page.name, color = AppText, fontSize = 16.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     if (page.ownerName.isNotBlank()) Text(stringResource(R.string.playlist_by, page.ownerName), color = AppMuted, fontSize = 13.sp,
                         maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
@@ -404,7 +404,7 @@ private fun EditDetailsDialog(page: ContextPageModel, onDismiss: () -> Unit, onS
         },
         confirmButton = {
             TextButton(enabled = name.isNotBlank(), onClick = { onSave(name.trim(), description.trim(), cover) }) {
-                Text(stringResource(R.string.playlist_save), color = AppAccent, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.playlist_save), color = AppAccent, fontWeight = FontWeight.Medium)
             }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel), color = AppText) } },

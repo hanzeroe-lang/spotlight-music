@@ -759,7 +759,7 @@ private fun LoginProblemScreen(onRetry: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(stringResource(R.string.login_failed_title), color = com.music.spotui.ui.theme.AppText, fontFamily = com.music.spotui.ui.theme.AppSans,
-            fontWeight = FontWeight.Bold, fontSize = 20.sp, textAlign = TextAlign.Center)
+            fontWeight = FontWeight.Medium, fontSize = 20.sp, textAlign = TextAlign.Center)
         Text(stringResource(R.string.login_failed_detail), color = com.music.spotui.ui.theme.AppText.copy(alpha = 0.6f), fontFamily = com.music.spotui.ui.theme.AppSans,
             fontSize = 15.sp, lineHeight = 21.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 10.dp, bottom = 28.dp))
         Box(
@@ -768,7 +768,7 @@ private fun LoginProblemScreen(onRetry: () -> Unit) {
                 .background(com.music.spotui.ui.theme.AppAccent).clickable(onClick = onRetry),
         ) {
             Text(stringResource(R.string.retry_button), color = Color.Black, fontFamily = com.music.spotui.ui.theme.AppSans,
-                fontWeight = FontWeight.Bold, fontSize = 17.sp)
+                fontWeight = FontWeight.Medium, fontSize = 17.sp)
         }
         val errorContext = androidx.compose.ui.platform.LocalContext.current
         Text(app.myspoti.host.android.LoginErrorDetails.summary(), color = com.music.spotui.ui.theme.AppText, modifier = Modifier.padding(top = 12.dp))

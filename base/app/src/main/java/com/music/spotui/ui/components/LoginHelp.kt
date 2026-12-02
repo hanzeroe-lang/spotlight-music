@@ -60,7 +60,7 @@ fun LoginHelpButton() {
     Popup(alignment = Alignment.TopEnd, offset = IntOffset(-gap, top + gap)) {
         Text(
             stringResource(R.string.login_help_button),
-            color = AppText, fontFamily = AppSans, fontWeight = FontWeight.Bold, fontSize = 13.sp,
+            color = AppText, fontFamily = AppSans, fontWeight = FontWeight.Medium, fontSize = 13.sp,
             modifier = Modifier.clip(RoundedCornerShape(50)).background(Color(0xCC2A2A2A))
                 .clickable { open = true }.padding(horizontal = 14.dp, vertical = 7.dp),
         )

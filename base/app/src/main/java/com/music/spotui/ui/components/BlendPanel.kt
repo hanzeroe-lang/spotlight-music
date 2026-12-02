@@ -105,7 +105,7 @@ private fun CompactLine(info: BlendInfo, onClick: () -> Unit) {
         }
         Column(Modifier.weight(1f).padding(start = 10.dp, end = 8.dp)) {
             Text(info.story?.title ?: info.group?.title ?: stringResource(R.string.blend_title), color = AppText, fontSize = 14.sp,
-                fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (members.isNotEmpty()) Text(members.joinToString(", ") { it.name }, color = AppMuted, fontSize = 12.sp,
                 maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
@@ -164,7 +164,7 @@ private fun StoryCard(story: BlendStory) {
             .padding(16.dp),
     ) {
         Column(Modifier.weight(1f)) {
-            Text(story.title, color = title, fontSize = 20.sp, fontWeight = FontWeight.Bold, lineHeight = 24.sp)
+            Text(story.title, color = title, fontSize = 20.sp, fontWeight = FontWeight.Medium, lineHeight = 24.sp)
             story.subtitle?.let { Text(it, color = text, fontSize = 14.sp, modifier = Modifier.padding(top = 4.dp)) }
             story.detail?.let { Text(it, color = text, fontSize = 13.sp, fontWeight = FontWeight.Medium, modifier = Modifier.padding(top = 10.dp)) }
         }
@@ -183,7 +183,7 @@ private fun Members(group: BlendGroup) {
     val context = LocalContext.current
     Text(
         group.title ?: stringResource(R.string.blend_members),
-        color = AppText, fontSize = 16.sp, fontWeight = FontWeight.Bold,
+        color = AppText, fontSize = 16.sp, fontWeight = FontWeight.Medium,
         modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 18.dp, bottom = 10.dp),
     )
     LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {

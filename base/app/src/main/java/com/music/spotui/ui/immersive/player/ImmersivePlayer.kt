@@ -1208,7 +1208,7 @@ private fun RowScope.PlayerCredits(
                 ) {
                     Text(
                         text = stringResource(R.string.explicit_badge),
-                        style = Immersive.Caption.copy(fontSize = 10.sp, lineHeight = 10.sp, fontWeight = FontWeight.Bold),
+                        style = Immersive.Caption.copy(fontSize = 10.sp, lineHeight = 10.sp, fontWeight = FontWeight.Medium),
                         color = Color.Black,
                     )
                 }
@@ -1216,7 +1216,7 @@ private fun RowScope.PlayerCredits(
             }
             Text(
                 text = if (state.adPlaying) stringResource(R.string.immersive_player_ad) else state.title,
-                style = Immersive.Title.copy(fontSize = 20.sp, lineHeight = lineH, fontWeight = FontWeight.Bold),
+                style = Immersive.Title.copy(fontSize = 20.sp, lineHeight = lineH, fontWeight = FontWeight.Medium),
                 color = Color.White,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

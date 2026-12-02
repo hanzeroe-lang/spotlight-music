@@ -56,7 +56,7 @@ fun HiddenSongsScreen(navController: NavController) {
             Box(Modifier.size(48.dp).clickable { navController.popBackStack() }, contentAlignment = Alignment.Center) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.accessibility_navigate_back), tint = AppText)
             }
-            Text(stringResource(R.string.hidden_songs_title), color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.hidden_songs_title), color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Medium)
         }
         if (songs.isEmpty()) Text(
             stringResource(R.string.hidden_songs_empty), color = AppMuted, fontSize = 14.sp, textAlign = TextAlign.Center,
@@ -75,7 +75,7 @@ fun HiddenSongsScreen(navController: NavController) {
                     }
                     Spacer(Modifier.width(12.dp))
                     Text(
-                        stringResource(R.string.show_song_again), color = AppAccent, fontSize = 14.sp, fontWeight = FontWeight.Bold,
+                        stringResource(R.string.show_song_again), color = AppAccent, fontSize = 14.sp, fontWeight = FontWeight.Medium,
                         modifier = Modifier.clickable { HiddenSongs.show(context, s.id) }.padding(8.dp),
                     )
                 }

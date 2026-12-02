@@ -134,7 +134,7 @@ fun AddSongsScreen(page: ContextPageModel, onClose: (added: Boolean) -> Unit) {
                 Box(contentAlignment = Alignment.Center, modifier = Modifier.size(48.dp).clip(CircleShape).clickable(onClick = close)) {
                     Icon(Icons.Default.Close, contentDescription = stringResource(R.string.add_songs_close), tint = AppText)
                 }
-                Text(stringResource(R.string.add_songs_title), color = AppText, fontSize = 17.sp, fontWeight = FontWeight.Bold,
+                Text(stringResource(R.string.add_songs_title), color = AppText, fontSize = 17.sp, fontWeight = FontWeight.Medium,
                     modifier = Modifier.weight(1f).padding(start = 4.dp), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             Row(
@@ -162,9 +162,9 @@ fun AddSongsScreen(page: ContextPageModel, onClose: (added: Boolean) -> Unit) {
                 if (!searching) item(key = "suggestions-title") {
                     Column(Modifier.fillMaxWidth()) {
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 8.dp)) {
-                            Text(stringResource(R.string.recommended_songs), color = AppText, fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                            Text(stringResource(R.string.recommended_songs), color = AppText, fontSize = 18.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
                             TextButton(onClick = { suggestionsRound++ }) {
-                                Text(stringResource(R.string.recommended_songs_refresh), color = AppText, fontWeight = FontWeight.Bold)
+                                Text(stringResource(R.string.recommended_songs_refresh), color = AppText, fontWeight = FontWeight.Medium)
                             }
                         }
                         RecProviderChipRow(

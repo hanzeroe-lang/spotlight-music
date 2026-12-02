@@ -860,7 +860,7 @@ private fun ImmersiveStrip(
                     text = title,
                     color = Color.White,
                     fontSize = 14.sp,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.Medium,
                     maxLines = 1,
                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                     modifier = Modifier.titleMarquee(iterations = 1),
@@ -1036,7 +1036,7 @@ fun PlayerTopBar(
                 color = Color.White,
                 fontSize = 14.sp,
                 lineHeight = 18.sp,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.Medium,
                 maxLines = 1,
                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                 modifier = Modifier.titleMarquee(iterations = 3),
@@ -1071,7 +1071,7 @@ fun ExplicitBadge(modifier: Modifier = Modifier) {
         Text(
             stringResource(R.string.explicit_badge),
             color = Color.Black,
-            fontWeight = FontWeight.Bold,
+            fontWeight = FontWeight.Medium,
             style = androidx.compose.ui.text.TextStyle(
                 fontSize = 10.sp,
                 lineHeight = 10.sp,
@@ -1184,7 +1184,7 @@ fun PlayerInfo(
                 color = Color.White,
                 fontSize = 22.sp,
                 lineHeight = 26.sp,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.Medium,
                 maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                 softWrap = false,
             )
@@ -1387,6 +1387,8 @@ fun PlayerFull(
                 }
                 .wrapContentSize()
                 .size(40.dp)
+                .clip(CircleShape)
+                .background(Color.White.copy(alpha = 0.12f))
                 .graphicsLayer { translationX = prevKickX.value.dp.toPx() }
             ,
             tint = Color.White,
@@ -1448,6 +1450,8 @@ fun PlayerFull(
                 }
                 .wrapContentSize()
                 .size(40.dp)
+                .clip(CircleShape)
+                .background(Color.White.copy(alpha = 0.12f))
                 .graphicsLayer { translationX = nextKickX.value.dp.toPx() }
             ,
             tint = Color.White,

@@ -130,7 +130,7 @@ fun VideoSwitchPill(on: Boolean, modifier: Modifier = Modifier) {
                 Spacer(Modifier.width(6.dp))
                 // The sound heard now: the song's, or the clip's own.
                 Text(stringResource(if (clip) R.string.clip_sound_clip else R.string.clip_sound_song), color = if (clip) com.music.spotui.ui.theme.AppAccent else Color.White,
-                    fontSize = 13.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+                    fontSize = 13.sp, fontWeight = FontWeight.Medium, maxLines = 1)
             }
         }
     }
@@ -158,7 +158,7 @@ private fun SwitchPill(on: Boolean) {
             stringResource(if (on) R.string.av_switch_to_audio else R.string.av_switch_to_video),
             color = Color.White,
             fontSize = 13.sp,
-            fontWeight = FontWeight.Bold,
+            fontWeight = FontWeight.Medium,
             maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
         )
     }
@@ -217,7 +217,7 @@ fun VideoFullscreenOverlay() {
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp),
                 ) {
                     Column(Modifier.weight(1f)) {
-                        Text(state.title.value, color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(state.title.value, color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Text(state.singer.value, color = Color.White.copy(alpha = 0.7f), fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                     VideoSwitchPill(on = true)

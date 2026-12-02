@@ -79,7 +79,7 @@ private fun ScreenHeader(title: String, navController: NavController) {
             tint = AppText,
             modifier = Modifier.wideClickable(horizontal = 8.dp, vertical = 10.dp) { navController.popBackStack() }.size(40.dp).padding(8.dp),
         )
-        Text(title, fontWeight = FontWeight.Bold, color = AppText, fontSize = 22.sp, maxLines = 1,
+        Text(title, fontWeight = FontWeight.Medium, color = AppText, fontSize = 22.sp, maxLines = 1,
             overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 6.dp))
     }
 }
@@ -89,7 +89,7 @@ private fun Loading() = com.music.spotui.ui.components.SkeletonList(count = 7)
 
 @Composable
 private fun SectionTitle(text: String) =
-    Text(text, color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(16.dp, 18.dp, 16.dp, 8.dp))
+    Text(text, color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Medium, modifier = Modifier.padding(16.dp, 18.dp, 16.dp, 8.dp))
 
 /** [kind] is the Spotify uri type ("album", "show" or "episode"): the what's-new feed also carries followed podcasts. */
 internal data class ReleaseTile(val id: String, val name: String, val artists: String, val cover: String, val detail: String, val kind: String = "album")
@@ -139,7 +139,7 @@ fun NewReleasesScreen(navController: NavController) {
                         Column(Modifier.clickable { navController.navigate(t.route()) }) {
                             GlideImage(model = t.cover, contentDescription = null, contentScale = ContentScale.Crop,
                                 modifier = Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(6.dp)))
-                            Text(t.name, color = AppText, fontSize = 13.sp, fontWeight = FontWeight.Bold, lineHeight = 16.sp, minLines = 2, maxLines = 2,
+                            Text(t.name, color = AppText, fontSize = 13.sp, fontWeight = FontWeight.Medium, lineHeight = 16.sp, minLines = 2, maxLines = 2,
                                 overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 6.dp))
                             Text(t.detail.ifBlank { t.artists }, color = AppMuted, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
@@ -276,7 +276,7 @@ fun RecapScreen(navController: NavController) {
             }
             item {
                 Column(Modifier.padding(16.dp, 20.dp)) {
-                    Text(stringResource(R.string.recap_minutes, recap.minutes), color = AppText, fontSize = 30.sp, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.recap_minutes, recap.minutes), color = AppText, fontSize = 30.sp, fontWeight = FontWeight.Medium)
                     Text(stringResource(R.string.recap_listens, recap.listens), color = Subtle, fontSize = 14.sp)
                     Spacer(Modifier.height(10.dp))
                     val src = recap.bySource

@@ -225,7 +225,7 @@ private fun BlendSheet(navController: NavController, onDismiss: () -> Unit) {
     }
     com.music.spotui.ui.components.LookSheet(onDismissRequest = onDismiss, containerColor = SheetColor) {
         Column(Modifier.navigationBarsPadding().padding(bottom = 12.dp)) {
-            Text(stringResource(R.string.blend_title), color = AppText, fontSize = 18.sp, fontWeight = FontWeight.Bold,
+            Text(stringResource(R.string.blend_title), color = AppText, fontSize = 18.sp, fontWeight = FontWeight.Medium,
                 modifier = Modifier.padding(20.dp, 0.dp, 20.dp, 8.dp))
             if (busy) Text(stringResource(R.string.blend_working), color = AppMuted, fontSize = 14.sp, modifier = Modifier.padding(20.dp, 12.dp))
             else {
@@ -289,7 +289,7 @@ fun BlendInviteSheet(link: com.music.spotui.data.api.InviteLinks.BlendLink, navC
                 joinable && inviter != null -> stringResource(R.string.blend_invited_by, inviter.name)
                 else -> v.title ?: stringResource(R.string.blend_title)
             }
-            Text(title, color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Bold, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+            Text(title, color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Medium, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
             val detail = when {
                 v == null && !failed -> stringResource(R.string.blend_working)
                 v == null -> null
@@ -316,7 +316,7 @@ fun BlendInviteSheet(link: com.music.spotui.data.api.InviteLinks.BlendLink, navC
                 },
                 colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = com.music.spotui.ui.theme.AppAccent, contentColor = Color.Black),
                 modifier = Modifier.fillMaxWidth().height(48.dp),
-            ) { Text(stringResource(if (busy) R.string.blend_working else R.string.blend_join_button), fontWeight = FontWeight.Bold, fontSize = 16.sp) }
+            ) { Text(stringResource(if (busy) R.string.blend_working else R.string.blend_join_button), fontWeight = FontWeight.Medium, fontSize = 16.sp) }
             if (own) androidx.compose.material3.Button(
                 onClick = {
                     val send = android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain")
@@ -326,7 +326,7 @@ fun BlendInviteSheet(link: com.music.spotui.data.api.InviteLinks.BlendLink, navC
                 },
                 colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = AppText, contentColor = com.music.spotui.ui.theme.AppBackground),
                 modifier = Modifier.fillMaxWidth().height(48.dp),
-            ) { Text(stringResource(R.string.blend_invite), fontWeight = FontWeight.Bold, fontSize = 16.sp) }
+            ) { Text(stringResource(R.string.blend_invite), fontWeight = FontWeight.Medium, fontSize = 16.sp) }
             TextButton(onClick = onDismiss, modifier = Modifier.padding(top = 4.dp)) {
                 Text(stringResource(R.string.blend_later), color = AppText)
             }
@@ -345,7 +345,7 @@ private fun PageHeader(title: String, subtitle: String?, navController: NavContr
             modifier = Modifier.size(44.dp).clip(CircleShape).pressable { navController.navigateUp() },
         ) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.accessibility_navigate_back), tint = AppText) }
         Column(Modifier.weight(1f).padding(start = 4.dp)) {
-            Text(title, color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(title, color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (subtitle != null) Text(subtitle, color = AppMuted, fontSize = 13.sp)
         }
         if (onMenu != null) Box(
@@ -541,7 +541,7 @@ fun AddLocalToPlaylistSheet(track: LocalTrack, onDismiss: () -> Unit) {
     com.music.spotui.ui.components.LookSheet(onDismissRequest = onDismiss, containerColor = SheetColor) {
         LazyColumn(Modifier.navigationBarsPadding().heightIn(max = 560.dp)) {
             item {
-                Text(stringResource(R.string.context_menu_add_to_playlist), color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Bold,
+                Text(stringResource(R.string.context_menu_add_to_playlist), color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Medium,
                     modifier = Modifier.padding(20.dp, 4.dp, 20.dp, 4.dp))
                 Text(stringResource(R.string.local_add_note), color = AppMuted, fontSize = 12.sp,
                     modifier = Modifier.padding(20.dp, 0.dp, 20.dp, 8.dp))
@@ -617,7 +617,7 @@ fun LibraryItemSheet(entry: LibraryEntry, onDismiss: () -> Unit, onChanged: () -
     val api = app.myspoti.host.android.MyspotiRuntime.api
     com.music.spotui.ui.components.LookSheet(onDismissRequest = onDismiss, containerColor = SheetColor) {
         Column(Modifier.navigationBarsPadding().padding(bottom = 12.dp)) {
-            Text(entry.name, color = AppText, fontSize = 18.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+            Text(entry.name, color = AppText, fontSize = 18.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                 modifier = Modifier.padding(20.dp, 0.dp, 20.dp, 8.dp))
             if (!moving) {
                 val shareable = entry.uri.startsWith("spotify:playlist:") ||

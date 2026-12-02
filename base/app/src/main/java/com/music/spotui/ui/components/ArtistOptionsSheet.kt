@@ -63,7 +63,7 @@ fun ArtistOptionsSheet(artistId: String, artistName: String, artistImage: String
     LookSheet(onDismissRequest = onDismiss, sheetState = sheetState, containerColor = tone(0xFF282828)) {
         Column(Modifier.navigationBarsPadding().verticalScroll(rememberScrollState())) {
             Text(
-                artistName, color = AppText, fontSize = 18.sp, fontWeight = FontWeight.Bold,
+                artistName, color = AppText, fontSize = 18.sp, fontWeight = FontWeight.Medium,
                 maxLines = 1, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
             )

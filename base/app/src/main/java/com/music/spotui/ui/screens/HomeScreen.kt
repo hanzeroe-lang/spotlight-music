@@ -261,7 +261,7 @@ private fun HomeHeaderRow(navController: NavController, facet: String, onFacet: 
                     text = initial,
                     color = Color.Black,
                     fontSize = 15.sp,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.Medium,
                 )
             }
         }
@@ -344,7 +344,7 @@ private fun HomePill(label: String, selected: Boolean = false, shape: androidx.c
             .clickable(onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 8.dp),
     ) {
-        Text(text = label, color = if (selected) Color.Black else AppText, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+        Text(text = label, color = if (selected) Color.Black else AppText, fontSize = 14.sp, fontWeight = FontWeight.Medium)
     }
 }
 
@@ -384,7 +384,7 @@ private fun HomeShortcutGrid(navController: NavController, items: List<HomeItem>
                             color = AppText,
                             fontSize = 12.sp,
                             lineHeight = 14.sp,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.Medium,
                             maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                             // Two balanced lines ("Daily / Mix 2") rather than a lone "2" under the rest.
                             style = androidx.compose.ui.text.TextStyle(lineBreak = androidx.compose.ui.text.style.LineBreak.Heading),
@@ -414,7 +414,7 @@ private fun HomeFeedSection(navController: NavController, section: HomeSection) 
         text = section.title,
         color = AppText,
         fontSize = 21.sp,
-        fontWeight = FontWeight.Bold,
+        fontWeight = FontWeight.Medium,
         maxLines = 2,
         overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
         modifier = Modifier.padding(16.dp, 20.dp, 16.dp, 4.dp),
@@ -464,7 +464,7 @@ private fun HomeFeedCard(item: HomeItem, onClick: () -> Unit) {
             text = item.name,
             color = AppText,
             fontSize = 13.sp,
-            fontWeight = FontWeight.SemiBold,
+            fontWeight = FontWeight.Medium,
             maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
             textAlign = if (isArtist) TextAlign.Center else TextAlign.Start,
         )
@@ -519,7 +519,7 @@ private fun ProfileSheet(onOpen: (route: String) -> Unit = {}, onDismiss: () -> 
                 .clickable(enabled = myId != null) { myId?.let { onOpen(com.music.spotui.ui.navigation.profileRoute(it, name)) } }
                 .padding(horizontal = 20.dp, vertical = 8.dp)) {
                 com.music.spotui.ui.components.ProfileAvatar(url = avatar, name = name, size = 48.dp)
-                Text(name.ifBlank { stringResource(R.string.spotify_account) }, color = AppText, fontSize = 18.sp, fontWeight = FontWeight.Bold,
+                Text(name.ifBlank { stringResource(R.string.spotify_account) }, color = AppText, fontSize = 18.sp, fontWeight = FontWeight.Medium,
                     modifier = Modifier.padding(start = 14.dp).weight(1f, fill = false))
                 com.music.spotui.ui.components.UserBadgesRow(com.music.spotui.data.api.BadgeClient.myState, Modifier.padding(start = 10.dp))
             }

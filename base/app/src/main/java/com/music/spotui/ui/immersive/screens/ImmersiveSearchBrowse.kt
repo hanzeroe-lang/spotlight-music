@@ -132,7 +132,7 @@ internal fun BrowseTileCard(tile: BrowseTile, modifier: Modifier = Modifier) {
             text = tile.title,
             style = Immersive.BodyStrong.copy(
                 color = Color.White,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.Medium,
                 shadow = Shadow(Color.Black.copy(alpha = .35f), offset = Offset(0f, 1f), blurRadius = 6f),
             ),
             maxLines = 2,

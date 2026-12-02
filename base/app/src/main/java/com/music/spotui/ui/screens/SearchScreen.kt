@@ -223,13 +223,13 @@ fun SumUpSearchScreen(
                             stringResource(R.string.assisted_curation_search_search_history_title),
                             color = AppText,
                             fontSize = 18.sp,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.Medium,
                         )
                         Text(
                             stringResource(R.string.chat_content_picker_clear_recent_searches),
                             color = AppMuted,
                             fontSize = 13.sp,
-                            fontWeight = FontWeight.SemiBold,
+                            fontWeight = FontWeight.Medium,
                             modifier = Modifier.pressable(0.96f) {
                                 com.music.spotui.data.preferences.clearRecentItems(context)
                                 recents = emptyList()
@@ -407,7 +407,7 @@ private fun SearchStatus(query: String, loading: Boolean, failed: Boolean, onRet
             loading -> com.music.spotui.ui.components.SkeletonList(count = 7, modifier = Modifier.padding(top = 0.dp))
             failed -> com.music.spotui.ui.components.ErrorRetry(stringResource(R.string.search_failed), Modifier.padding(0.dp), onRetry)
             else -> Text(stringResource(R.string.assisted_curation_search_empty_view_no_result_title, query.trim()),
-                color = AppText, fontSize = 16.sp, fontWeight = FontWeight.Bold,
+                color = AppText, fontSize = 16.sp, fontWeight = FontWeight.Medium,
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center)
         }
     }
@@ -602,7 +602,7 @@ fun SearchSectionHeader(title: String) {
         text = title,
         color = AppText,
         fontSize = 18.sp,
-        fontWeight = FontWeight.Bold,
+        fontWeight = FontWeight.Medium,
         modifier = Modifier.padding(16.dp, 18.dp, 16.dp, 4.dp),
     )
 }
@@ -741,7 +741,7 @@ fun BrowseAllSection(onCategoryClick: (genre: String, title: String) -> Unit) {
             text = stringResource(R.string.browse_all),
             color = AppText,
             fontSize = 22.sp,
-            fontWeight = FontWeight.Bold,
+            fontWeight = FontWeight.Medium,
             modifier = Modifier.padding(16.dp, 12.dp, 16.dp, 8.dp),
         )
         // Wide windows: more tiles per row (two on phones), counted in the list's own width
@@ -804,7 +804,7 @@ private fun BrowseCategoryTile(
             text = name,
             color = AppText,
             fontSize = 16.sp,
-            fontWeight = FontWeight.Bold,
+            fontWeight = FontWeight.Medium,
             maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
             modifier = Modifier.padding(12.dp),
         )
@@ -819,7 +819,7 @@ fun SearchTopBar() {
             .fillMaxWidth()
             .padding(16.dp)
     ) {
-        Text(text = stringResource(R.string.navigationbar_musicappitems_search_title), color = AppText, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+        Text(text = stringResource(R.string.navigationbar_musicappitems_search_title), color = AppText, fontSize = 22.sp, fontWeight = FontWeight.Medium)
     }
 
 }
@@ -886,7 +886,7 @@ fun SearchStickyBar(
                     Text(
                         textAlign = TextAlign.Start,
                         color = AppMuted,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.Medium,
                         maxLines = 1,
                         overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                         text = stringResource(R.string.search_header_field_hint),

@@ -81,7 +81,7 @@ fun CategoryScreen(navController: NavController, genre: String, title: String) {
             )
             Text(
                 text = title,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.Medium,
                 color = AppText,
                 fontSize = 22.sp,
                 maxLines = 1,
@@ -134,7 +134,7 @@ private fun CategoryGrid(entries: List<LibraryEntry>, navController: NavControll
                     text = entry.name,
                     color = AppText,
                     fontSize = 13.sp,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.Medium,
                     lineHeight = 16.sp,
                     // Two lines tall either way: every card of a grid row ends at the same height.
                     minLines = 2,

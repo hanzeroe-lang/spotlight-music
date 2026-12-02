@@ -122,7 +122,7 @@ fun LocalFilesScreen(navController: NavController) {
                             painterResource(R.drawable.local_files_cover), null,
                             modifier = Modifier.align(Alignment.CenterHorizontally).size(200.dp).clip(RoundedCornerShape(6.dp)),
                         )
-                        Text(stringResource(R.string.local_files_title), color = AppText, fontSize = 26.sp, fontWeight = FontWeight.Bold,
+                        Text(stringResource(R.string.local_files_title), color = AppText, fontSize = 26.sp, fontWeight = FontWeight.Medium,
                             modifier = Modifier.padding(top = 20.dp))
                         val n = tracks?.size ?: 0
                         Text(pluralStringResource(R.plurals.local_files_count, n, n), color = AppMuted, fontSize = 14.sp,
@@ -204,7 +204,7 @@ private fun EmptyState(title: String, subtitle: String, button: String?, onClick
         modifier = Modifier.fillMaxSize().padding(horizontal = 32.dp),
     ) {
         Image(painterResource(R.drawable.local_files_cover), null, modifier = Modifier.size(120.dp).clip(RoundedCornerShape(6.dp)))
-        Text(title, color = AppText, fontSize = 22.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
+        Text(title, color = AppText, fontSize = 22.sp, fontWeight = FontWeight.Medium, textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = 24.dp))
         Text(subtitle, color = AppMuted, fontSize = 14.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 8.dp))
         if (button != null) Box(
@@ -212,7 +212,7 @@ private fun EmptyState(title: String, subtitle: String, button: String?, onClick
             modifier = Modifier.padding(top = 24.dp).height(48.dp).pressable(0.96f, onClick = onClick)
                 .clip(RoundedCornerShape(50)).background(AppText).padding(horizontal = 28.dp),
         ) {
-            Text(button, color = com.music.spotui.ui.theme.AppBackground, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+            Text(button, color = com.music.spotui.ui.theme.AppBackground, fontSize = 15.sp, fontWeight = FontWeight.Medium)
         }
     }
 }
@@ -228,7 +228,7 @@ internal fun LocalFoldersSheet(onChanged: () -> Unit, onDismiss: () -> Unit) {
     LaunchedEffect(Unit) { folders = LocalMusic.folders(context) }
     com.music.spotui.ui.components.LookSheet(onDismissRequest = onDismiss, containerColor = tone(0xFF282828)) {
         Column(Modifier.navigationBarsPadding().padding(bottom = 16.dp)) {
-            Text(stringResource(R.string.local_folders_title), color = AppText, fontSize = 18.sp, fontWeight = FontWeight.Bold,
+            Text(stringResource(R.string.local_folders_title), color = AppText, fontSize = 18.sp, fontWeight = FontWeight.Medium,
                 modifier = Modifier.padding(horizontal = 20.dp))
             Text(stringResource(R.string.local_folders_detail), color = AppMuted, fontSize = 13.sp,
                 modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp))

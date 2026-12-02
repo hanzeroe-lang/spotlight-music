@@ -374,7 +374,7 @@ internal fun CurrentLyricLine(
         contentAlignment = Alignment.CenterStart,
     ) {
         val previewMaxLines = com.music.spotui.data.preferences.PlayerLyricsPreviewLinesPref.lines
-        val lyricStyle = TextStyle(fontSize = 15.sp, lineHeight = 19.sp, fontWeight = FontWeight.SemiBold)
+        val lyricStyle = TextStyle(fontSize = 15.sp, lineHeight = 19.sp, fontWeight = FontWeight.Medium)
         AnimatedContent(
             modifier = Modifier.clipToBounds(),
             targetState = activeLine,
@@ -499,7 +499,7 @@ internal fun PlayerScrubber(
                 text = text,
                 color = Color.White,
                 fontSize = 11.sp,
-                fontWeight = FontWeight.SemiBold,
+                fontWeight = FontWeight.Medium,
                 modifier = Modifier
                     .align(Alignment.CenterHorizontally)
                     .padding(top = 4.dp)
@@ -877,6 +877,8 @@ private fun TransportGlyph(
     Box(
         modifier = Modifier
             .size(touchSize)
+            .clip(CircleShape)
+            .background(Color.White.copy(alpha = 0.12f))
             .clickable(
                 interactionSource = interactionSource,
                 indication = null,
@@ -1025,7 +1027,7 @@ private fun PillSegment(
                 text = label,
                 color = tint,
                 fontSize = 17.sp,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.Medium,
             )
         }
     }

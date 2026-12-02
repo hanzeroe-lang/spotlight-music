@@ -69,7 +69,7 @@ fun ImmersiveSongTitle(
 fun ImmersiveExplicitBadge(color: Color, modifier: Modifier = Modifier) {
     val measurer = rememberTextMeasurer()
     val style = remember {
-        Immersive.Caption.copy(fontSize = 10.sp, lineHeight = 12.sp, fontWeight = FontWeight.Bold)
+        Immersive.Caption.copy(fontSize = 10.sp, lineHeight = 12.sp, fontWeight = FontWeight.Medium)
     }
     val letter = remember(measurer, style) { measurer.measure("E", style) }
     // The letter's line box plus 3dp a side.

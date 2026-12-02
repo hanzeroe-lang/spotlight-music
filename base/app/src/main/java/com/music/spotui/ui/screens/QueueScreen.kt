@@ -130,7 +130,7 @@ fun QueueScreen(navController: NavController) {
                 stringResource(R.string.action_queue_label),
                 color = AppText,
                 fontSize = 18.sp,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.Medium,
                 modifier = Modifier.weight(1f),
             )
             Icon(
@@ -252,7 +252,7 @@ private fun QueueHeader(text: String, modifier: Modifier = Modifier) {
         text,
         color = AppText,
         fontSize = 16.sp,
-        fontWeight = FontWeight.Bold,
+        fontWeight = FontWeight.Medium,
         modifier = modifier.padding(16.dp, 18.dp, 16.dp, 6.dp)
     )
 }

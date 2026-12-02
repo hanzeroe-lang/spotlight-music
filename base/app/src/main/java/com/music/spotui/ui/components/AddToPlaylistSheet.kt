@@ -105,7 +105,7 @@ fun AddToPlaylistSheet(
                 stringResource(R.string.context_menu_add_to_another_playlist),
                 color = AppText,
                 fontSize = 20.sp,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.Medium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.padding(20.dp, 4.dp, 20.dp, 12.dp),

@@ -133,7 +133,7 @@ internal fun TvArtistPage(o: ArtistOverviewModel, onOpen: (TvPage) -> Unit, onPl
                         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(TvSpace.large)) {
                         if (!header) TvCover(o.avatarImage, Modifier.size(200.dp).shadow(24.dp, CircleShape), RoundedCornerShape(100.dp), seed = o.name)
                         Column {
-                            Text(stringResource(R.string.artist_subtitle).uppercase(), color = TvAccent, fontSize = 13.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.6.sp)
+                            Text(stringResource(R.string.artist_subtitle).uppercase(), color = TvAccent, fontSize = 13.sp, fontWeight = FontWeight.Medium, letterSpacing = 1.6.sp)
                             Text(o.name, style = TvType.displayMedium.copy(shadow = TvType.overImage), color = Color.White, maxLines = 1,
                                 overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 4.dp))
                             o.monthlyListeners?.let {
@@ -230,7 +230,7 @@ internal fun TvShowPage(s: ShowPage, onEpisode: (SongsModel) -> Unit) {
         Row(Modifier.fillMaxSize().padding(start = TvSpace.detailStart, end = TvSpace.start, top = 12.dp), horizontalArrangement = Arrangement.spacedBy(TvSpace.twoColumn)) {
             Column(Modifier.width(TvDetailCover)) {
                 TvCover(cover, Modifier.size(TvDetailCover).shadow(24.dp, RoundedCornerShape(12.dp)), RoundedCornerShape(12.dp), seed = s.show.name)
-                Text(s.show.name, style = TvType.headlineSmall, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                Text(s.show.name, style = TvType.headlineSmall, fontWeight = FontWeight.Medium, color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.padding(top = TvSpace.default))
                 if (s.show.publisher.isNotBlank()) Text(s.show.publisher, style = TvType.titleSmall, color = TvAccent, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 if (s.show.description.isNotBlank()) Text(s.show.description, style = TvType.bodySmall, maxLines = 6, overflow = TextOverflow.Ellipsis,
@@ -261,7 +261,7 @@ internal fun TvDevicesList(devices: List<SongPlayer.ConnectDevice>?, onPick: (So
     val first = remember { FocusRequester() }
     Column(Modifier.width(440.dp).clip(RoundedCornerShape(20.dp)).background(Color(0xFF232327))
         .border(1.dp, Color.White.copy(alpha = 0.08f), RoundedCornerShape(20.dp)).padding(14.dp)) {
-        Text(stringResource(R.string.listen_on), style = TvType.titleLarge, fontWeight = FontWeight.Bold, color = Color.White,
+        Text(stringResource(R.string.listen_on), style = TvType.titleLarge, fontWeight = FontWeight.Medium, color = Color.White,
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp))
         val list = devices
         if (list == null) TvShelfSkeletonLine()
@@ -292,7 +292,7 @@ private fun TvDeviceRow(d: SongPlayer.ConnectDevice, playing: Boolean, modifier:
             contentAlignment = Alignment.Center) {
             Icon(deviceIcon(d.type), null, tint = fg, modifier = Modifier.size(24.dp))
         }
-        Text(d.name, style = TvType.titleMedium, fontWeight = if (playing) FontWeight.SemiBold else FontWeight.Medium, color = fg, maxLines = 1,
+        Text(d.name, style = TvType.titleMedium, fontWeight = if (playing) FontWeight.Medium else FontWeight.Medium, color = fg, maxLines = 1,
             overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 16.dp))
     }
 }

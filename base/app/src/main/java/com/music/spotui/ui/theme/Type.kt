@@ -44,13 +44,13 @@ val Montserrat: FontFamily get() = SpotifyMixFonts
 
 private fun typography(family: FontFamily): Typography {
     val base = TextStyle(fontFamily = family)
-    val title = TextStyle(fontFamily = family, fontWeight = FontWeight.Bold)
+    val title = TextStyle(fontFamily = family, fontWeight = FontWeight.Medium)
     return Typography(
         displayLarge = title, displayMedium = title, displaySmall = title,
         headlineLarge = title, headlineMedium = title, headlineSmall = title,
-        titleLarge = base.copy(fontWeight = FontWeight.Bold),
-        titleMedium = base.copy(fontWeight = FontWeight.Bold),
-        titleSmall = base.copy(fontWeight = FontWeight.Bold),
+        titleLarge = base.copy(fontWeight = FontWeight.Medium),
+        titleMedium = base.copy(fontWeight = FontWeight.Medium),
+        titleSmall = base.copy(fontWeight = FontWeight.Medium),
         bodyLarge = base.copy(fontSize = 16.sp, lineHeight = 24.sp),
         bodyMedium = base, bodySmall = base,
         labelLarge = base, labelMedium = base, labelSmall = base,

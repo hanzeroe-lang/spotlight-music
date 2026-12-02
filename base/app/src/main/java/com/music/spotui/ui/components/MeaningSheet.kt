@@ -68,7 +68,7 @@ private fun TranslateChip(shown: ShownMeaning) {
         // Spotify's small outlined pill.
         shown.canTranslate -> Text(
             stringResource(if (showOriginal.value) R.string.lyrics_meaning_translate else R.string.lyrics_meaning_original),
-            color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold,
+            color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Medium,
             modifier = Modifier.clip(RoundedCornerShape(50))
                 .border(1.dp, Color.White.copy(alpha = 0.5f), RoundedCornerShape(50))
                 .clickable { showOriginal.value = !showOriginal.value }.padding(horizontal = 14.dp, vertical = 7.dp),
@@ -79,7 +79,7 @@ private fun TranslateChip(shown: ShownMeaning) {
 @Composable
 private fun GeniusSource(url: String) {
     val context = LocalContext.current
-    Text(stringResource(R.string.lyrics_meaning_source_short), color = Color.White.copy(alpha = 0.7f), fontSize = 13.sp, fontWeight = FontWeight.Bold,
+    Text(stringResource(R.string.lyrics_meaning_source_short), color = Color.White.copy(alpha = 0.7f), fontSize = 13.sp, fontWeight = FontWeight.Medium,
         modifier = Modifier.clip(RoundedCornerShape(6.dp)).clickable(enabled = url.isNotBlank()) {
             runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
         }.padding(vertical = 6.dp))
@@ -98,7 +98,7 @@ fun AboutSheet(original: GeniusMeaning.Meaning, background: Color, onDismiss: ()
         dragHandle = { androidx.compose.material3.BottomSheetDefaults.DragHandle(color = Color.White.copy(alpha = 0.4f)) },
     ) {
         Column(Modifier.fillMaxWidth().fillMaxHeight(0.8f).navigationBarsPadding().verticalScroll(rememberScrollState()).padding(24.dp, 4.dp, 24.dp, 24.dp)) {
-            Text(stringResource(R.string.lyrics_meaning_about), color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.lyrics_meaning_about), color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Medium)
             Text("${m.title} · ${m.artist}", color = Color.White.copy(alpha = 0.7f), fontSize = 14.sp, fontWeight = FontWeight.Medium, modifier = Modifier.padding(top = 2.dp))
             Text(m.about.orEmpty(), color = Color.White.copy(alpha = 0.92f), fontSize = 16.sp, lineHeight = 23.sp,
                 fontWeight = FontWeight.Medium, modifier = Modifier.padding(top = 16.dp))
@@ -129,7 +129,7 @@ fun NoteSheet(original: GeniusMeaning.Meaning, index: Int, background: Color, on
         dragHandle = { androidx.compose.material3.BottomSheetDefaults.DragHandle(color = Color.White.copy(alpha = 0.4f)) },
     ) {
         Column(Modifier.fillMaxWidth().navigationBarsPadding().heightIn(max = 560.dp).verticalScroll(rememberScrollState()).padding(24.dp, 4.dp, 24.dp, 24.dp)) {
-            Text(note.fragment, color = Color.White, fontSize = 22.sp, lineHeight = 28.sp, fontWeight = FontWeight.Bold)
+            Text(note.fragment, color = Color.White, fontSize = 22.sp, lineHeight = 28.sp, fontWeight = FontWeight.Medium)
             Text(note.explanation, color = Color.White.copy(alpha = 0.9f), fontSize = 16.sp, lineHeight = 23.sp,
                 fontWeight = FontWeight.Medium, modifier = Modifier.padding(top = 16.dp))
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 20.dp)) {

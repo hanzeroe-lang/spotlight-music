@@ -82,7 +82,7 @@ fun LiveRadioScreen(navController: NavController) {
                         painterResource(R.drawable.live_radio_cover), null,
                         modifier = Modifier.align(Alignment.CenterHorizontally).size(120.dp).clip(RoundedCornerShape(6.dp)),
                     )
-                    Text(stringResource(R.string.live_radio_title), color = AppText, fontSize = 26.sp, fontWeight = FontWeight.Bold,
+                    Text(stringResource(R.string.live_radio_title), color = AppText, fontSize = 26.sp, fontWeight = FontWeight.Medium,
                         modifier = Modifier.padding(top = 16.dp))
                     Text(stringResource(R.string.live_radio_subtitle), color = AppMuted, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))
                     Spacer(Modifier.height(14.dp))
@@ -107,7 +107,7 @@ fun LiveRadioScreen(navController: NavController) {
                     for (g in state.genres) {
                         val on = g == state.genre
                         Text(
-                            g, color = if (on) Color.Black else AppText, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
+                            g, color = if (on) Color.Black else AppText, fontSize = 13.sp, fontWeight = FontWeight.Medium,
                             modifier = Modifier.clip(RoundedCornerShape(50))
                                 .background(if (on) AppAccent else com.music.spotui.ui.theme.tone(0xFF2A2A2A))
                                 .pressable(0.95f) { state.pick(g) }
@@ -164,7 +164,7 @@ fun LiveRadioScreen(navController: NavController) {
 
 @Composable
 private fun SectionTitle(text: String) {
-    Text(text, color = AppText, fontSize = 17.sp, fontWeight = FontWeight.Bold,
+    Text(text, color = AppText, fontSize = 17.sp, fontWeight = FontWeight.Medium,
         modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp))
 }
 

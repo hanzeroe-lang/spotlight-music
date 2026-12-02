@@ -322,7 +322,7 @@ private fun tapped(owner: String, target: Target?, surface: Surface, context: St
 private fun BlockView(owner: String, b: Block, surface: Surface, context: String) {
     when (b) {
         is Block.Section -> {
-            if (b.title.isNotBlank()) Text(b.title, color = AppText, fontSize = 21.sp, fontWeight = FontWeight.Bold, maxLines = 2,
+            if (b.title.isNotBlank()) Text(b.title, color = AppText, fontSize = 21.sp, fontWeight = FontWeight.Medium, maxLines = 2,
                 overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp))
             b.subtitle?.let { Text(it, color = AppMuted, fontSize = 13.sp, modifier = Modifier.padding(horizontal = 16.dp)) }
             b.blocks.forEach { BlockView(owner, it, surface, context) }
@@ -331,7 +331,7 @@ private fun BlockView(owner: String, b: Block, surface: Surface, context: String
             b.text,
             color = if (b.style == TextStyle.CAPTION) AppMuted else AppText,
             fontSize = when (b.style) { TextStyle.TITLE -> 18.sp; TextStyle.BODY -> 14.sp; TextStyle.CAPTION -> 12.sp },
-            fontWeight = if (b.style == TextStyle.TITLE) FontWeight.Bold else FontWeight.Normal,
+            fontWeight = if (b.style == TextStyle.TITLE) FontWeight.Medium else FontWeight.Normal,
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
         )
         is Block.Card -> Row(
@@ -341,7 +341,7 @@ private fun BlockView(owner: String, b: Block, surface: Surface, context: String
         ) {
             b.image?.let { GlideImage(model = it, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.size(56.dp).clip(RoundedCornerShape(6.dp))) }
             Column(Modifier.padding(start = if (b.image != null) 12.dp else 0.dp)) {
-                Text(b.title, color = AppText, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(b.title, color = AppText, fontSize = 15.sp, fontWeight = FontWeight.Medium, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 b.subtitle?.let { Text(it, color = AppMuted, fontSize = 13.sp, maxLines = 2, overflow = TextOverflow.Ellipsis) }
             }
         }
@@ -353,7 +353,7 @@ private fun BlockView(owner: String, b: Block, surface: Surface, context: String
         is Block.Button -> ExtButton(b.label, b.icon, Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) { Extensions.tap(owner, surface, b.action, context) }
         is Block.MenuEntry -> MenuEntryRow(owner, b, showOwner = false) { Extensions.tap(owner, surface, b.action, context) }
         is Block.Items -> {
-            b.title?.let { Text(it, color = AppText, fontSize = 17.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp)) }
+            b.title?.let { Text(it, color = AppText, fontSize = 17.sp, fontWeight = FontWeight.Medium, modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp)) }
             if (b.kind == ItemKind.TRACKS) b.items.forEach { item ->
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -371,7 +371,7 @@ private fun BlockView(owner: String, b: Block, surface: Surface, context: String
                     Column(Modifier.width(140.dp).clickable { openFromExtension(item.uri) }.padding(6.dp)) {
                         GlideImage(model = item.image, contentDescription = null, contentScale = ContentScale.Crop,
                             modifier = Modifier.size(128.dp).clip(if (b.kind == ItemKind.ARTISTS) CircleShape else RoundedCornerShape(8.dp)).background(tone(0xFF2A2A2A)))
-                        Text(item.title, color = AppText, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 6.dp))
+                        Text(item.title, color = AppText, fontSize = 13.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 6.dp))
                         item.subtitle?.let { Text(it, color = AppMuted, fontSize = 11.sp, maxLines = 2, overflow = TextOverflow.Ellipsis) }
                     }
                 }

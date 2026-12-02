@@ -210,7 +210,7 @@ internal fun TvTopBar(selected: TvTab, labels: Map<TvTab, String>, onSelect: (Tv
                             .padding(horizontal = 18.dp, vertical = 8.dp),
                     ) {
                         Text(labels[tab].orEmpty(), fontSize = 15.sp, color = fg,
-                            fontWeight = if (tab == selected || onPill) FontWeight.SemiBold else FontWeight.Medium)
+                            fontWeight = if (tab == selected || onPill) FontWeight.Medium else FontWeight.Medium)
                     }
                 }
             }
@@ -235,7 +235,7 @@ internal fun TvAlbumCard(title: String, subtitle: String, coverUrl: String, size
     ) {
         TvCover(coverUrl, Modifier.fillMaxWidth().aspectRatio(1f).tvFocusLook(focused, shape, corner), shape, seed = title)
         Column(Modifier.padding(start = 2.dp, end = 2.dp, top = 12.dp), horizontalAlignment = if (round) Alignment.CenterHorizontally else Alignment.Start) {
-            Text(title, style = TvType.titleSmall, fontWeight = if (focused) FontWeight.SemiBold else FontWeight.Medium,
+            Text(title, style = TvType.titleSmall, fontWeight = if (focused) FontWeight.Medium else FontWeight.Medium,
                 color = if (focused) Color.White else TvTitle.copy(alpha = 0.82f), maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (subtitle.isNotBlank()) {
                 Text(subtitle, style = TvType.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 2.dp))
@@ -253,7 +253,7 @@ internal fun TvGradientCard(title: String, subtitle: String, coverUrl: String, w
         // A dark scrim, not the cover's own colour: a palette read for every card is too much for a weak TV.
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.4f to Color.Transparent, 1f to Color(0xEB101012))))
         Column(Modifier.align(Alignment.BottomStart).padding(16.dp)) {
-            Text(title, style = TvType.titleLarge.copy(shadow = TvType.overImage), color = Color.White, fontWeight = FontWeight.Bold,
+            Text(title, style = TvType.titleLarge.copy(shadow = TvType.overImage), color = Color.White, fontWeight = FontWeight.Medium,
                 maxLines = 2, overflow = TextOverflow.Ellipsis)
             if (subtitle.isNotBlank()) {
                 Text(subtitle, style = TvType.bodyMedium, color = Color.White.copy(alpha = 0.75f), maxLines = 1, overflow = TextOverflow.Ellipsis,
@@ -372,7 +372,7 @@ private fun TvHeroSlide(item: TvHeroItem) {
         TvCover(item.imageUrl, Modifier.align(Alignment.CenterEnd).padding(end = 56.dp).size(212.dp).shadow(24.dp, coverShape), coverShape, seed = item.title)
         Column(Modifier.align(Alignment.BottomStart).fillMaxWidth(0.58f).padding(start = 36.dp, bottom = 32.dp, end = 16.dp)) {
             if (item.kind.isNotBlank()) {
-                Text(item.kind.uppercase(), color = TvAccent, fontSize = 13.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.6.sp)
+                Text(item.kind.uppercase(), color = TvAccent, fontSize = 13.sp, fontWeight = FontWeight.Medium, letterSpacing = 1.6.sp)
             }
             Text(item.title, style = TvType.displayMedium.copy(shadow = TvType.overImage), color = Color.White, maxLines = 2,
                 overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 6.dp))

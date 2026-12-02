@@ -82,7 +82,7 @@ fun ImmersiveButton(
         }
         Text(
             text = text,
-            style = Immersive.BodyStrong.copy(color = content, fontWeight = FontWeight.SemiBold),
+            style = Immersive.BodyStrong.copy(color = content, fontWeight = FontWeight.Medium),
             maxLines = 1,
         )
     }

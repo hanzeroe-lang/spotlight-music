@@ -72,7 +72,7 @@ fun SupporterBadge(
         text = text,
         color = fg,
         fontSize = 11.sp,
-        fontWeight = FontWeight.Bold,
+        fontWeight = FontWeight.Medium,
         modifier = modifier
             .clip(RoundedCornerShape(50))
             .background(bg)
@@ -154,7 +154,7 @@ fun SupporterSheet(onDismiss: () -> Unit) {
                 .verticalScroll(rememberScrollState())
                 .padding(start = 20.dp, end = 20.dp, bottom = 24.dp),
         ) {
-            Text(stringResource(R.string.badge_sheet_title), color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.badge_sheet_title), color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Medium)
             Spacer(Modifier.height(10.dp))
             if (state == null || (state.badges.isEmpty() && !state.perks)) {
                 Text(stringResource(R.string.badge_none), color = AppMuted, fontSize = 14.sp)
@@ -220,7 +220,7 @@ fun SupporterSheet(onDismiss: () -> Unit) {
                             }
                         },
                 ) {
-                    Text(stringResource(R.string.badge_code_activate), color = Color.Black, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.badge_code_activate), color = Color.Black, fontSize = 15.sp, fontWeight = FontWeight.Medium)
                 }
                 TextButton(
                     enabled = !busy,
@@ -239,7 +239,7 @@ fun SupporterSheet(onDismiss: () -> Unit) {
                         }
                     },
                 ) {
-                    Text(stringResource(R.string.badge_refresh), color = AppText, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.badge_refresh), color = AppText, fontSize = 14.sp, fontWeight = FontWeight.Medium)
                 }
             }
 

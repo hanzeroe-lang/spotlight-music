@@ -77,7 +77,7 @@ internal fun authorLine(author: String, repo: String?): String {
 @Composable
 internal fun RepoChangedWarning() {
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp).clip(RoundedCornerShape(12.dp)).background(Warning.copy(alpha = 0.10f)).padding(12.dp)) {
-        Text(stringResource(R.string.update_repo_changed_title), color = Warning, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+        Text(stringResource(R.string.update_repo_changed_title), color = Warning, fontSize = 14.sp, fontWeight = FontWeight.Medium)
         Text(stringResource(R.string.update_repo_changed_body), color = AppMuted, fontSize = 12.sp, modifier = Modifier.padding(top = 2.dp))
     }
 }
@@ -88,7 +88,7 @@ private fun Header(id: String, name: String, author: String, repo: String?, vers
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)) {
         ExtIcon(id, name, iconUrl, iconBytes, 72.dp)
         Column(Modifier.padding(start = 16.dp)) {
-            Text(name, color = AppText, fontSize = 22.sp, fontWeight = FontWeight.Bold, maxLines = 2)
+            Text(name, color = AppText, fontSize = 22.sp, fontWeight = FontWeight.Medium, maxLines = 2)
             Text(authorLine(author, repo), color = AppMuted, fontSize = 13.sp, maxLines = 1)
             Row(Modifier.padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 VersionPill(version)
@@ -245,7 +245,7 @@ fun ExtensionScreen(navController: NavController, id: String) {
             Column(
                 Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp).clip(RoundedCornerShape(12.dp)).background(AppAccent.copy(alpha = 0.10f)).padding(12.dp),
             ) {
-                Text(stringResource(R.string.extension_update_from, e.version, entry.version), color = AppText, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                Text(stringResource(R.string.extension_update_from, e.version, entry.version), color = AppText, fontSize = 14.sp, fontWeight = FontWeight.Medium)
                 if (entry.changelog.isNotBlank()) Text(entry.changelog, color = AppMuted, fontSize = 12.sp, maxLines = 4, modifier = Modifier.padding(top = 2.dp))
                 if (action == StoreAction.INCOMPATIBLE) Text(incompatibleLine(entry), color = Warning, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
                 Spacer(Modifier.height(8.dp))
@@ -472,10 +472,10 @@ internal fun UpdateNeedsOk(name: String, from: String, p: com.music.spotui.exten
         val codeOnly = p.changes.all { it.kind == app.myspoti.extensions.Change.Kind.CODE }
         val code = p.changes.firstOrNull { it.kind == app.myspoti.extensions.Change.Kind.CODE }
         if (codeOnly && code != null) {
-            Text(stringResource(R.string.update_code_title, name, code.added + code.removed, code.added, code.removed), color = AppText, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+            Text(stringResource(R.string.update_code_title, name, code.added + code.removed, code.added, code.removed), color = AppText, fontSize = 14.sp, fontWeight = FontWeight.Medium)
             Text(stringResource(R.string.update_code_body), color = AppMuted, fontSize = 12.sp, modifier = Modifier.padding(top = 2.dp, bottom = 6.dp))
         } else {
-            Text(stringResource(R.string.extension_update_needs_ok, from, p.kept.version), color = AppText, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+            Text(stringResource(R.string.extension_update_needs_ok, from, p.kept.version), color = AppText, fontSize = 14.sp, fontWeight = FontWeight.Medium)
             Text(stringResource(R.string.extension_update_needs_ok_body), color = AppMuted, fontSize = 12.sp, modifier = Modifier.padding(top = 2.dp, bottom = 6.dp))
         }
         p.changes.forEach { c -> ChangeRow(c) }
@@ -507,7 +507,7 @@ private fun AcceptRow(accept: String, enabled: Boolean, tint: Color, onAccept: (
             enabled = enabled,
             colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = tint, contentColor = Color.Black, disabledContainerColor = AppMuted.copy(alpha = 0.25f), disabledContentColor = AppText.copy(alpha = 0.6f)),
             modifier = Modifier.weight(1f),
-        ) { Text(accept, fontWeight = FontWeight.SemiBold) }
+        ) { Text(accept, fontWeight = FontWeight.Medium) }
         if (keep != null) androidx.compose.material3.OutlinedButton(onClick = onKeep, modifier = Modifier.weight(1f)) { Text(keep, color = AppText) }
     }
 }
@@ -520,7 +520,7 @@ private fun AcceptRow(accept: String, enabled: Boolean, tint: Color, onAccept: (
 internal fun RefusedNeedsOk(refused: List<Ask>, onAccept: () -> Unit) {
     com.music.spotui.extensions.ProtectedSurfaceEffect(app.myspoti.extensions.ProtectedSurface.INSTALL)
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp).clip(RoundedCornerShape(12.dp)).background(Warning.copy(alpha = 0.10f)).padding(12.dp)) {
-        Text(stringResource(R.string.extension_refused_title), color = AppText, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+        Text(stringResource(R.string.extension_refused_title), color = AppText, fontSize = 14.sp, fontWeight = FontWeight.Medium)
         Text(stringResource(R.string.extension_refused_body), color = AppMuted, fontSize = 12.sp, modifier = Modifier.padding(top = 2.dp, bottom = 6.dp))
         refused.sortedByDescending { it.critical }.forEach { ActionRow(it) }
         if (refused.any { it.critical }) Text(stringResource(R.string.actions_critical_warning), color = Warning, fontSize = 12.sp, modifier = Modifier.padding(top = 6.dp))
@@ -551,7 +551,7 @@ private fun ChangeRow(c: app.myspoti.extensions.Change) {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
         ActionTile(ask, 32.dp)
         Column(Modifier.padding(start = 10.dp)) {
-            Text(title, color = if (c.critical) Warning else AppText, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+            Text(title, color = if (c.critical) Warning else AppText, fontSize = 13.sp, fontWeight = FontWeight.Medium)
             if (c.why.isNotBlank()) Text("“${c.why}”", color = AppText, fontSize = 12.sp)
             if (c.kind == app.myspoti.extensions.Change.Kind.WHY && c.before.isNotBlank()) Text(stringResource(R.string.extension_change_was, c.before), color = AppMuted, fontSize = 11.sp)
         }
@@ -593,7 +593,7 @@ internal fun RateButtons(repo: String) {
             text = {
                 Column {
                     Text(stringResource(R.string.extension_signin_body, code.verificationUri), color = AppMuted, fontSize = 13.sp)
-                    Text(code.userCode, color = AppText, fontSize = 26.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace, modifier = Modifier.padding(top = 10.dp))
+                    Text(code.userCode, color = AppText, fontSize = 26.sp, fontWeight = FontWeight.Medium, fontFamily = FontFamily.Monospace, modifier = Modifier.padding(top = 10.dp))
                 }
             },
             confirmButton = {

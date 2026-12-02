@@ -293,7 +293,7 @@ fun RecProviderChipRow(
                     text = stringResource(p.labelRes),
                     color = fg,
                     fontSize = 11.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    fontWeight = FontWeight.Medium,
                 )
             }
         }
@@ -344,7 +344,7 @@ fun QueueMoodChipStrip(
                     text = stringResource(mood.labelRes),
                     color = fg,
                     fontSize = 12.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    fontWeight = FontWeight.Medium,
                 )
             }
         }

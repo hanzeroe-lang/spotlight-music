@@ -168,7 +168,7 @@ private fun TvSettingsToggleRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Text(title, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = fg)
+            Text(title, fontSize = 17.sp, fontWeight = FontWeight.Medium, color = fg)
             if (subtitle.isNotBlank()) {
                 Spacer(Modifier.height(3.dp))
                 Text(subtitle, fontSize = 13.sp, color = sub)
@@ -212,7 +212,7 @@ private fun TvSettingsActionRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Text(title, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = fg)
+            Text(title, fontSize = 17.sp, fontWeight = FontWeight.Medium, color = fg)
             if (subtitle.isNotBlank()) {
                 Spacer(Modifier.height(3.dp))
                 Text(subtitle, fontSize = 13.sp, color = sub)
@@ -225,7 +225,7 @@ private fun TvSettingsActionRow(
                     .background(if (focused) TvAccent else Color(0x26FFFFFF))
                     .padding(horizontal = 14.dp, vertical = 6.dp),
             ) {
-                Text(value, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Color.White)
+                Text(value, fontSize = 13.sp, fontWeight = FontWeight.Medium, color = Color.White)
             }
         }
     }

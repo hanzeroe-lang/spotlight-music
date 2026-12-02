@@ -36,7 +36,7 @@ fun CrossfadeSlider(accent: Color, text: Color, muted: Color, modifier: Modifier
     Column(modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.settings_crossfade_length), color = text, fontSize = 16.sp, modifier = Modifier.weight(1f))
-            Text(stringResource(R.string.settings_crossfade_seconds, value.roundToInt()), color = accent, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.settings_crossfade_seconds, value.roundToInt()), color = accent, fontSize = 16.sp, fontWeight = FontWeight.Medium)
         }
         Slider(
             value = value,
